@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>河南非遗文化 · 多语种知识库 | Henan Intangible Cultural Heritage Knowledge Base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --card-bg: rgba(255,255,255,0.82);
+  --text: #2c2416;
+  --text-secondary: #6b5e4a;
+  --accent: #c75b2a;
+  --accent2: #8b4513;
+  --gold: #b8860b;
+  --gold-light: #f0e6c8;
+  --border: #e0d5c0;
+  --shadow: 0 4px 24px rgba(60,30,10,0.08);
+  --shadow-lg: 0 12px 48px rgba(60,30,10,0.12);
+  --shadow-card: 0 2px 16px rgba(60,30,10,0.06);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --font-cn: "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, KaiTi, serif;
+  --font-heading: "Noto Serif SC", STZhongsong, SimSun, serif;
+  --font-ui: Inter, "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #1a1612;
+  --card-bg: rgba(40,34,28,0.88);
+  --text: #e8dcc8;
+  --text-secondary: #b8a88a;
+  --border: #3a3028;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.45);
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.25);
+  --gold-light: #3a3020;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background var(--transition),color var(--transition)}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(199,91,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(184,134,11,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 40% 85%, rgba(139,69,19,0.04) 0%, transparent 50%);
+  pointer-events:none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--card-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);padding:0 24px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  transition:all var(--transition);
+}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-logo{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg, var(--accent), var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:20px;font-weight:700;font-family:var(--font-heading);
+}
+.topbar-title{font-family:var(--font-heading);font-size:18px;font-weight:700;letter-spacing:0.5px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar .btn-icon{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card-bg);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);color:var(--text);
+}
+.topbar .btn-icon:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lang-btn{
+  padding:6px 14px;border-radius:20px;border:1px solid var(--border);
+  background:var(--card-bg);cursor:pointer;font-size:13px;font-weight:500;
+  transition:all var(--transition);color:var(--text);white-space:nowrap;
+}
+.lang-btn:hover,.lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;padding:64px 24px 48px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(199,91,42,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-icon{font-size:56px;margin-bottom:16px;display:block}
+.hero h1{
+  font-family:var(--font-heading);font-size:clamp(28px,5vw,48px);font-weight:900;
+  letter-spacing:2px;margin-bottom:12px;
+  background:linear-gradient(135deg, var(--accent), var(--gold), var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{color:var(--text-secondary);font-size:17px;max-width:600px;margin:0 auto 8px;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:28px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:var(--font-heading);font-size:36px;font-weight:900;color:var(--accent)}
+.hero-stat-label{font-size:13px;color:var(--text-secondary);margin-top:2px}
+
+/* ===== SEARCH & FILTER BAR ===== */
+.search-section{padding:0 24px 20px;max-width:1300px;margin:0 auto}
+.search-wrap{
+  display:flex;align-items:center;gap:8px;background:var(--card-bg);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);border-radius:50px;padding:6px 8px 6px 24px;
+  box-shadow:var(--shadow);transition:all var(--transition);
+}
+.search-wrap:focus-within{border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.search-icon{font-size:18px;color:var(--text-secondary);flex-shrink:0}
+.search-input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-size:15px;color:var(--text);font-family:var(--font-ui);min-width:0;
+}
+.search-input::placeholder{color:var(--text-secondary);opacity:0.6}
+.search-clear{
+  width:32px;height:32px;border-radius:50%;border:none;
+  background:var(--border);cursor:pointer;font-size:14px;
+  display:none;align-items:center;justify-content:center;transition:all var(--transition);
+}
+.search-clear.visible{display:flex}
+.search-clear:hover{background:var(--accent);color:#fff}
+.filter-scroll{
+  display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;-ms-overflow-style:none;flex-wrap:wrap;
+}
+.filter-scroll::-webkit-scrollbar{display:none}
+.filter-chip{
+  padding:7px 18px;border-radius:20px;border:1px solid var(--border);
+  background:var(--card-bg);cursor:pointer;font-size:13px;font-weight:500;
+  white-space:nowrap;transition:all var(--transition);color:var(--text);
+  user-select:none;
+}
+.filter-chip:hover,.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filter-chip .count{font-size:11px;opacity:0.7;margin-left:2px}
+
+/* ===== AI TOOLS STRIP ===== */
+.ai-tools-strip{
+  max-width:1300px;margin:0 auto 20px;padding:0 24px;
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.ai-btn{
+  padding:8px 20px;border-radius:25px;border:1px solid var(--border);
+  background:var(--card-bg);cursor:pointer;font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:6px;transition:all var(--transition);
+  color:var(--text);backdrop-filter:blur(10px);
+}
+.ai-btn:hover{background:var(--gold-light);border-color:var(--gold);transform:translateY(-1px)}
+.ai-btn .ai-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ===== CARD GRID ===== */
+.main-content{max-width:1300px;margin:0 auto;padding:0 24px 60px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+.card{
+  background:var(--card-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow-card);cursor:pointer;
+  transition:all var(--transition);position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, var(--accent), var(--gold), transparent);
+  opacity:0;transition:opacity var(--transition);
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card:hover::before{opacity:1}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.card-category{
+  padding:4px 12px;border-radius:12px;font-size:11px;font-weight:600;
+  letter-spacing:0.5px;text-transform:uppercase;
+  background:var(--gold-light);color:var(--accent2);
+}
+.card-title{font-family:var(--font-heading);font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.card-title-zh{font-size:15px;color:var(--text-secondary);font-weight:400;margin-bottom:10px}
+.card-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.card-tag{
+  padding:3px 10px;border-radius:10px;font-size:11px;
+  background:rgba(184,134,11,0.08);color:var(--gold);border:1px solid rgba(184,134,11,0.15);
+}
+.card-summary{font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:14px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary)}
+.card-source{display:flex;align-items:center;gap:4px}
+.card-arrow{font-size:13px;transition:transform var(--transition)}
+.card:hover .card-arrow{transform:translateX(3px)}
+
+/* ===== EMPTY STATE ===== */
+.empty-state{text-align:center;padding:80px 20px;display:none}
+.empty-state.visible{display:block}
+.empty-state-icon{font-size:64px;margin-bottom:16px;opacity:0.5}
+.empty-state h3{font-family:var(--font-heading);font-size:20px;margin-bottom:8px;color:var(--text-secondary)}
+.empty-state p{color:var(--text-secondary);font-size:14px}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--card-bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1px solid var(--border);border-radius:var(--radius);max-width:720px;
+  width:100%;max-height:85vh;overflow-y:auto;box-shadow:var(--shadow-lg);
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{
+  padding:24px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;
+  position:sticky;top:0;background:var(--card-bg);backdrop-filter:blur(20px);z-index:1;
+}
+.modal-close{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card-bg);cursor:pointer;font-size:18px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+}
+.modal-close:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.modal-body{padding:20px 28px 28px}
+.modal-category{display:inline-block;padding:5px 14px;border-radius:12px;font-size:12px;font-weight:600;letter-spacing:0.5px;background:var(--gold-light);color:var(--accent2);margin-bottom:14px}
+.modal-title{font-family:var(--font-heading);font-size:26px;font-weight:900;margin-bottom:16px;line-height:1.3}
+.modal-section{margin-top:22px}
+.modal-section h4{font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.modal-section h4 .sec-icon{font-size:18px}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px}
+.modal-tag{
+  padding:5px 14px;border-radius:14px;font-size:12px;
+  background:rgba(184,134,11,0.08);color:var(--gold);border:1px solid rgba(184,134,11,0.2);
+}
+.modal-desc{font-size:15px;line-height:1.9;color:var(--text);white-space:pre-line}
+.modal-source{font-size:13px;color:var(--text-secondary);padding:10px 16px;background:var(--gold-light);border-radius:var(--radius-sm);margin-top:8px}
+
+/* AI Section in Modal */
+.ai-section{
+  margin-top:20px;padding:18px;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg, rgba(199,91,42,0.04), rgba(184,134,11,0.04));
+  border:1px dashed var(--border);
+}
+.ai-section h4{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--accent)}
+.ai-summary{font-size:14px;line-height:1.7;color:var(--text-secondary)}
+.ai-related{margin-top:12px}
+.ai-related-title{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.ai-related-list{display:flex;flex-wrap:wrap;gap:6px}
+.ai-related-chip{
+  padding:4px 12px;border-radius:12px;font-size:12px;
+  background:var(--card-bg);border:1px solid var(--border);cursor:pointer;
+  transition:all var(--transition);color:var(--text);
+}
+.ai-related-chip:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ai-fun-fact{
+  margin-top:14px;padding:14px;border-radius:var(--radius-sm);
+  background:rgba(199,91,42,0.06);border-left:3px solid var(--accent);
+  font-size:14px;line-height:1.7;color:var(--text);
+}
+.ai-fun-fact .fun-icon{font-size:18px;margin-right:6px}
+
+/* ===== KNOWLEDGE GRAPH ===== */
+.graph-overlay{
+  position:fixed;inset:0;z-index:250;background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;
+}
+.graph-overlay.open{display:flex}
+.graph-panel{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);
+  width:95vw;max-width:1000px;height:80vh;padding:20px;box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;animation:modalIn 0.3s ease;
+}
+.graph-panel h3{font-family:var(--font-heading);font-size:18px;margin-bottom:10px}
+.graph-close{align-self:flex-end;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card-bg);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.graph-close:hover{background:var(--accent);color:#fff}
+.graph-canvas-wrap{flex:1;position:relative;overflow:hidden;border-radius:var(--radius-sm);background:rgba(0,0,0,0.02)}
+.graph-canvas-wrap canvas{width:100%;height:100%}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:12px 20px;border-radius:25px;background:var(--text);color:var(--bg);
+  font-size:14px;box-shadow:var(--shadow-lg);animation:toastIn 0.4s ease;
+  display:flex;align-items:center;gap:8px;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top{
+  position:fixed;bottom:28px;left:28px;z-index:90;width:40px;height:40px;
+  border-radius:50%;border:1px solid var(--border);background:var(--card-bg);
+  cursor:pointer;font-size:18px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);opacity:0;pointer-events:none;
+}
+.back-to-top.visible{opacity:1;pointer-events:auto}
+.back-to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .hero{padding:40px 20px 32px}
+  .hero h1{font-size:26px}
+  .hero-stats{gap:20px}
+  .hero-stat-num{font-size:26px}
+  .card-grid{grid-template-columns:1fr}
+  .modal{max-height:90vh;border-radius:var(--radius) var(--radius) 0 0;margin-top:auto}
+  .topbar{padding:0 12px;height:52px}
+  .topbar-title{font-size:15px}
+  .lang-btn{padding:5px 10px;font-size:12px}
+  .search-section{padding:0 12px 16px}
+  .main-content{padding:0 12px 40px}
+}
+@media(max-width:480px){
+  .card{padding:18px}
+  .card-title{font-size:17px}
+  .topbar-right{gap:4px}
+  .ai-tools-strip{gap:6px}
+  .ai-btn{padding:6px 14px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">豫</div>
+    <span class="topbar-title">河南非遗知识库</span>
+  </div>
+  <div class="topbar-right">
+    <button class="lang-btn active" data-lang="zh" title="中文">中</button>
+    <button class="lang-btn" data-lang="en" title="English">EN</button>
+    <button class="lang-btn" data-lang="ja" title="日本語">日</button>
+    <button class="lang-btn" data-lang="ko" title="한국어">한</button>
+    <button class="btn-icon" id="btnTheme" title="切换主题 / Toggle Theme">🌓</button>
+    <button class="btn-icon" id="btnGraph" title="知识图谱 / Knowledge Graph">🔗</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <span class="hero-icon">🏛️</span>
+  <h1 data-i18n="heroTitle">河南非物质文化遗产</h1>
+  <p data-i18n="heroSub">Henan Intangible Cultural Heritage · 多语种知识库</p>
+  <p style="color:var(--text-secondary);font-size:14px;max-width:500px;margin:0 auto" data-i18n="heroDesc">探索中原大地的文化瑰宝，从少林功夫到钧瓷艺术，每一条非遗都是中华文明的璀璨印记。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="statEntries">22</div><div class="hero-stat-label" data-i18n="statEntries">知识条目</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="statCategories">7</div><div class="hero-stat-label" data-i18n="statCats">主题分类</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label" data-i18n="statLangs">支持语言</div></div>
+  </div>
+</section>
+
+<!-- ===== SEARCH & FILTER ===== -->
+<section class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="searchInput" placeholder="搜索非遗条目... Search entries... 検索... 검색..." data-i18n-placeholder="searchPlaceholder">
+    <button class="search-clear" id="searchClear" title="清除">✕</button>
+  </div>
+  <div class="filter-scroll" id="filterChips">
+    <button class="filter-chip active" data-cat="all">全部 <span class="count">22</span></button>
+  </div>
+</section>
+
+<!-- ===== AI TOOLS ===== -->
+<div class="ai-tools-strip">
+  <button class="ai-btn" id="btnAiSummary"><span class="ai-dot"></span> 🤖 <span data-i18n="aiSummary">AI 摘要生成</span></button>
+  <button class="ai-btn" id="btnAiTags"><span class="ai-dot"></span> 🏷️ <span data-i18n="aiTags">智能标签分析</span></button>
+  <button class="ai-btn" id="btnRandomQA"><span class="ai-dot"></span> 😄 <span data-i18n="aiQA">幽默知识问答</span></button>
+  <button class="ai-btn" id="btnRelated"><span class="ai-dot"></span> 🧠 <span data-i18n="aiRelate">知识关联推演</span></button>
+</div>
+
+<!-- ===== CARD GRID ===== -->
+<main class="main-content">
+  <div class="card-grid" id="cardGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <div class="empty-state-icon">📭</div>
+    <h3 data-i18n="noResult">未找到匹配条目</h3>
+    <p data-i18n="noResultHint">试试调整搜索关键词或筛选条件</p>
+  </div>
+</main>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div></div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== KNOWLEDGE GRAPH OVERLAY ===== -->
+<div class="graph-overlay" id="graphOverlay">
+  <div class="graph-panel">
+    <button class="graph-close" id="graphClose">✕</button>
+    <h3>🧠 <span data-i18n="knowledgeGraph">知识关联图谱</span></h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px" data-i18n="graphHint">拖拽节点探索非遗之间的文化关联</p>
+    <div class="graph-canvas-wrap" id="graphCanvas"></div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+<script>
+/* ===== i18n Translations ===== */
+const i18n = {
+  zh: {
+    heroTitle:'河南非物质文化遗产',heroSub:'Henan Intangible Cultural Heritage · 多语种知识库',
+    heroDesc:'探索中原大地的文化瑰宝，从少林功夫到钧瓷艺术，每一条非遗都是中华文明的璀璨印记。',
+    statEntries:'知识条目',statCats:'主题分类',statLangs:'支持语言',
+    searchPlaceholder:'搜索非遗条目... 输入关键词...',
+    aiSummary:'AI 摘要生成',aiTags:'智能标签分析',aiQA:'幽默知识问答',aiRelate:'知识关联推演',
+    noResult:'未找到匹配条目',noResultHint:'试试调整搜索关键词或筛选条件',
+    knowledgeGraph:'知识关联图谱',graphHint:'拖拽节点探索非遗之间的文化关联',
+    all:'全部',
+    cat_performing:'表演艺术',cat_craft:'传统手工艺',cat_festival:'节庆民俗',
+    cat_martial:'武术体育',cat_food:'饮食技艺',cat_literature:'民间文学',cat_belief:'信仰礼俗',
+    keywords:'关键词',source:'资料来源',category:'主题分类',aiGenerated:'AI 辅助生成',
+    relatedEntries:'知识关联',relatedHint:'点击下方条目跳转查看',
+    funFact:'🤣 幽默一下',funFactHint:'关于这个非遗的有趣冷知识：',
+    backToTop:'回到顶部',
+  },
+  en: {
+    heroTitle:'Henan Intangible Cultural Heritage',
+    heroSub:'Multilingual Knowledge Base · Henan ICH',
+    heroDesc:'Explore the cultural treasures of the Central Plains — from Shaolin Kung Fu to Jun Porcelain, each heritage item is a brilliant mark of Chinese civilization.',
+    statEntries:'Entries',statCats:'Categories',statLangs:'Languages',
+    searchPlaceholder:'Search entries... Type keywords...',
+    aiSummary:'AI Summary',aiTags:'Smart Tag Analysis',aiQA:'Fun Q&A',aiRelate:'Knowledge Links',
+    noResult:'No matching entries found',noResultHint:'Try adjusting your search or filters',
+    knowledgeGraph:'Knowledge Association Graph',graphHint:'Drag nodes to explore cultural links between heritage items',
+    all:'All',
+    cat_performing:'Performing Arts',cat_craft:'Traditional Crafts',cat_festival:'Festivals & Folklore',
+    cat_martial:'Martial Arts',cat_food:'Culinary Arts',cat_literature:'Folk Literature',cat_belief:'Beliefs & Rituals',
+    keywords:'Keywords',source:'Source',category:'Category',aiGenerated:'AI-Assisted',
+    relatedEntries:'Related Entries',relatedHint:'Click below to navigate',
+    funFact:'😂 Fun Fact',funFactHint:'An interesting tidbit about this heritage:',
+    backToTop:'Back to Top',
+  },
+  ja: {
+    heroTitle:'河南無形文化遺産',heroSub:'多言語ナレッジベース · 河南ICH',
+    heroDesc:'中原大地の文化の至宝を探る——少林拳法から鈞窯の芸術まで、それぞれの遺産は中華文明の輝かしい印です。',
+    statEntries:'エントリ',statCats:'カテゴリ',statLangs:'言語',
+    searchPlaceholder:'エントリを検索... キーワード入力...',
+    aiSummary:'AI要約',aiTags:'スマートタグ',aiQA:'おもしろQ&A',aiRelate:'知識リンク',
+    noResult:'一致するエントリがありません',noResultHint:'検索条件やフィルターを調整してください',
+    knowledgeGraph:'知識関連グラフ',graphHint:'ノードをドラッグして文化遺産間のつながりを探索',
+    all:'すべて',
+    cat_performing:'舞台芸術',cat_craft:'伝統工芸',cat_festival:'祭り·民俗',
+    cat_martial:'武術',cat_food:'食文化',cat_literature:'民間文学',cat_belief:'信仰·儀礼',
+    keywords:'キーワード',source:'出典',category:'カテゴリ',aiGenerated:'AI支援',
+    relatedEntries:'関連エントリ',relatedHint:'クリックして移動',
+    funFact:'🤣 豆知識',funFactHint:'この遺産に関する面白い話：',
+    backToTop:'トップへ',
+  },
+  ko: {
+    heroTitle:'허난 무형문화유산',heroSub:'다국어 지식 베이스 · 허난 ICH',
+    heroDesc:'중원 대지의 문화 보물을 탐험하다 — 소림 쿵후에서 준 도자기 예술까지, 각 유산은 중화 문명의 찬란한 흔적입니다.',
+    statEntries:'항목',statCats:'카테고리',statLangs:'언어',
+    searchPlaceholder:'항목 검색... 키워드 입력...',
+    aiSummary:'AI 요약',aiTags:'스마트 태그',aiQA:'재미 Q&A',aiRelate:'지식 연결',
+    noResult:'일치하는 항목이 없습니다',noResultHint:'검색어나 필터를 조정해 보세요',
+    knowledgeGraph:'지식 연결 그래프',graphHint:'노드를 드래그하여 유산 간 문화적 연결 탐색',
+    all:'전체',
+    cat_performing:'공연 예술',cat_craft:'전통 공예',cat_festival:'축제·민속',
+    cat_martial:'무술',cat_food:'음식 문화',cat_literature:'민간 문학',cat_belief:'신앙·의례',
+    keywords:'키워드',source:'출처',category:'카테고리',aiGenerated:'AI 지원',
+    relatedEntries:'관련 항목',relatedHint:'클릭하여 이동',
+    funFact:'🤣 재미있는 사실',funFactHint:'이 유산에 대한 흥미로운 이야기:',
+    backToTop:'맨 위로',
+  }
+};
+
+/* ===== KNOWLEDGE DATA ===== */
+const knowledgeData = [
+  {
+    id:1,
+    category:'martial',
+    title:{zh:'少林功夫',en:'Shaolin Kung Fu',ja:'少林拳法',ko:'소림 쿵후'},
+    titleZh:'少林功夫 · Shaolin Kung Fu',
+    keywords:{zh:['少林寺','武术','禅宗','达摩','十八铜人'],en:['Shaolin Temple','martial arts','Zen','Bodhidharma','18 Bronze Men'],ja:['少林寺','武術','禅宗','達磨','十八銅人'],ko:['소림사','무술','선종','달마','18동인']},
+    source:'联合国教科文组织人类非物质文化遗产代表作名录 (UNESCO Representative List)',
+    desc:{
+      zh:'少林功夫是中国武术体系中历史最悠久、体系最完备的流派之一，起源于河南登封嵩山少林寺，已有1500余年历史。它将禅宗文化与武术修炼融为一体，讲求"禅武合一"，包含拳法、棍法、剑法、气功等数百种套路。少林功夫不仅是搏击技艺，更是身心修炼的哲学体系，被誉为"天下武功出少林"。2006年入选首批国家级非遗名录。',
+      en:'Shaolin Kung Fu is one of the oldest and most comprehensive martial arts systems in China, originating from Shaolin Temple on Mount Song in Dengfeng, Henan, with over 1,500 years of history. It integrates Zen Buddhist culture with martial training, emphasizing "unity of Zen and martial arts," encompassing hundreds of forms including boxing, staff, sword, and qigong. More than combat skills, it is a philosophical system of mind-body cultivation. Inscribed on the first national ICH list in 2006.',
+      ja:'少林拳法は中国武術の中で最も歴史が古く、体系が整った流派の一つで、河南省登封市の嵩山少林寺に起源を持ち、1500年以上の歴史があります。禅宗文化と武術修練を一体化し、「禅武一如」を重んじ、拳法·棒術·剣術·気功など数百の套路を含みます。少林拳法は格闘技であるだけでなく、心身修練の哲学体系でもあります。2006年に第1次国家級無形文化遺産に登録。',
+      ko:'소림 쿵후는 중국 무술 중 가장 오래되고 체계적인 유파 중 하나로, 허난성 덩펑 쑹산 소림사에서 기원하여 1500년 이상의 역사를 가지고 있습니다. 선종 문화와 무술 수련을 통합하여 "선무일체"를 중시하며, 권법, 봉법, 검법, 기공 등 수백 가지 투로를 포함합니다. 소림 쿵후는 격투 기술일 뿐만 아니라 심신 수련의 철학 체계입니다. 2006년 제1차 국가급 무형문화유산에 등재.',
+    },
+    funFact:{
+      zh:'传说少林寺的僧人最初练武是因为"坐禅太久腿麻了"，需要活动筋骨——结果一不小心就成了天下第一武林门派！🏯',
+      en:'Legend says Shaolin monks started practicing martial arts because "sitting in meditation too long made their legs numb" — and accidentally became the world\'s most famous martial arts school! 🏯',
+      ja:'伝説によれば、少林寺の僧侶が武術を始めたのは「座禅が長すぎて足がしびれた」からだとか——それがうっかり世界一の武術集団になってしまった！🏯',
+      ko:'전설에 따르면 소림사 승려들이 무술을 시작한 이유는 "좌선을 너무 오래 해서 다리가 저려서"였다고 — 그런데 실수로 세계 최고의 무술 문파가 되어버렸다! 🏯',
+    },
+    related:[2,15,16,21],
+  },
+  {
+    id:2,
+    category:'performing',
+    title:{zh:'豫剧',en:'Yu Opera (Henan Opera)',ja:'豫劇',ko:'위쥐(허난 오페라)'},
+    titleZh:'豫剧 · Yu Opera',
+    keywords:{zh:['河南梆子','戏曲','常香玉','花木兰','朝阳沟'],en:['Henan Bangzi','Chinese opera','Chang Xiangyu','Mulan','Chaoyanggou'],ja:['河南梆子','中国戲曲','常香玉','花木蘭','朝陽溝'],ko:['허난방쯔','중국희곡','창샹위','뮬란','차오양거우']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'豫剧是中国五大戏曲剧种之一，起源于河南，以唱腔铿锵大气、抑扬有度著称，因河南简称"豫"而得名。豫剧有四大声腔体系，表演质朴、乡土气息浓郁，代表剧目包括《花木兰》《穆桂英挂帅》《朝阳沟》等。著名表演艺术家常香玉被誉为"豫剧皇后"。豫剧不仅在河南深受喜爱，在全国乃至海外都有广泛影响力。',
+      en:'Yu Opera is one of China\'s five major opera genres, originating from Henan. Known for its sonorous and rhythmic singing style, it is named after Henan\'s abbreviation "Yu." It features four major vocal systems with rustic and expressive performance styles. Representative works include "Mulan," "Mu Guiying Takes Command," and "Chaoyanggou." The renowned artist Chang Xiangyu is hailed as the "Queen of Yu Opera."',
+      ja:'豫劇は中国五大戲曲の一つで、河南省に起源を持ち、力強く抑揚のある歌唱で知られ、「豫」（河南の略称）に因んで名付けられました。四大声腔体系を持ち、素朴で郷土色豊かな演技が特徴です。代表作に「花木蘭」「穆桂英挂帥」「朝陽溝」など。著名な表演芸術家常香玉は「豫劇の女王」と称されます。',
+      ko:'위쥐는 중국 5대 희곡 장르 중 하나로, 허난성에서 기원했으며, 힘차고 리듬감 있는 창법으로 유명합니다. "위"는 허난의 약칭에서 따왔습니다. 4대 성강 체계를 갖추고 있으며, 소박하고 향토적인 연기 스타일이 특징입니다. 대표작으로 「뮬란」, 「무계영괘수」, 「차오양거우」 등이 있습니다.',
+    },
+    funFact:{
+      zh:'豫剧演员有个说法："十年能出一个状元，十年出不了一个好戏子"——可见学豫剧比考清华还难！而且常香玉大师当年为抗美援朝捐了一架战斗机，那可是真飞机！✈️',
+      en:'Yu Opera has a saying: "In ten years you can produce a top scholar, but not a great opera performer" — harder than getting into Harvard! And Master Chang Xiangyu donated an actual fighter jet during the Korean War! ✈️',
+      ja:'豫劇には「十年で状元は出せても、十年で良い役者は出せない」という言葉があります——清華大学に入るより難しいかも！常香玉師匠は朝鮮戦争の時、本物の戦闘機を寄付したんです！✈️',
+      ko:'위쥐에는 "10년이면 장원을 낼 수 있어도, 10년으로는 좋은 배우를 낼 수 없다"는 말이 있습니다 — 칭화대 가는 것보다 어렵다는 뜻! 창샹위 대사는 한국전쟁 당시 실제 전투기 한 대를 기부했습니다! ✈️',
+    },
+    related:[15,16,6,12],
+  },
+  {
+    id:3,
+    category:'martial',
+    title:{zh:'太极拳 (陈氏太极拳)',en:'Tai Chi (Chen-style Tai Chi)',ja:'太極拳（陳式太極拳）',ko:'태극권 (진식 태극권)'},
+    titleZh:'陈氏太极拳 · Chen-style Tai Chi',
+    keywords:{zh:['陈家沟','陈王廷','阴阳','内家拳','缠丝劲'],en:['Chenjiagou','Chen Wangting','Yin-Yang','internal martial art','silk-reeling energy'],ja:['陳家溝','陳王廷','陰陽','内家拳','纏絲勁'],ko:['천자거우','천왕팅','음양','내가권','전사경']},
+    source:'联合国教科文组织人类非物质文化遗产代表作名录 (2020)',
+    desc:{
+      zh:'太极拳源于河南温县陈家沟，由明末清初陈王廷创编，距今约400年。陈氏太极拳是太极拳的母拳，以"缠丝劲"为核心，动作螺旋缠绕、刚柔并济，兼具技击与养生功效。太极拳以中国传统哲学中的阴阳辩证为核心思想，2020年被列入联合国教科文组织人类非物质文化遗产代表作名录。',
+      en:'Tai Chi originated from Chenjiagou in Wen County, Henan, created by Chen Wangting during the late Ming/early Qing dynasty about 400 years ago. Chen-style Tai Chi is the ancestral form of all Tai Chi styles, centered on "silk-reeling energy" with spiraling, soft-yet-powerful movements combining combat and health benefits. It was inscribed on the UNESCO Representative List in 2020.',
+      ja:'太極拳は河南省温県陳家溝に起源を持ち、明末清初に陳王廷によって創始され、約400年の歴史があります。陳式太極拳は太極拳の母拳であり、「纏絲勁」を核心とし、螺旋状に絡み合う剛柔併せ持つ動作で、技撃と養生の両面を兼ね備えています。2020年にユネスコ無形文化遺産に登録。',
+      ko:'태극권은 허난성 원현 천자거우에서 기원했으며, 명말청초에 천왕팅이 창시하여 약 400년의 역사를 가지고 있습니다. 진식 태극권은 모든 태극권의 모태로, "전사경"을 핵심으로 하며 나선형으로 감아 도는 강유병제의 동작으로 호신과 건강 증진 효과를 겸비합니다. 2020년 유네스코 인류무형문화유산 대표목록에 등재.',
+    },
+    funFact:{
+      zh:'陈家沟有句老话："喝口陈沟水，都会翘翘腿"。意思是喝了陈家沟的水，连路都不会走了——只会打太极！现在全球有3亿人在公园里"摸鱼"式打太极。🧘',
+      en:'In Chenjiagou they say: "Drink Chen Village water, and your legs will lift on their own" — meaning you\'ll forget how to walk and only know Tai Chi! Now 300 million people worldwide do "lazy fish" Tai Chi in parks! 🧘',
+      ja:'陳家溝では「陳家溝の水を飲めば、誰でも足が上がる」と言われます——普通に歩けなくなって、太極拳しかできなくなるという意味！今や世界で3億人が公園で「ゆるゆる太極拳」をしています。🧘',
+      ko:'천자거우에는 "천자거우 물을 마시면 누구나 다리를 들게 된다"는 옛말이 있습니다 — 평범하게 걷지 못하고 태극권만 할 수 있게 된다는 뜻! 지금은 전 세계 3억 명이 공원에서 태극권을 합니다. 🧘',
+    },
+    related:[1,16,12],
+  },
+  {
+    id:4,
+    category:'craft',
+    title:{zh:'朱仙镇木版年画',en:'Zhuxian Town Woodblock New Year Prints',ja:'朱仙鎮木版年画',ko:'주셴전 목판 연화'},
+    titleZh:'朱仙镇木版年画 · Zhuxian Woodblock Prints',
+    keywords:{zh:['开封','门神','木版印刷','年俗','秦琼敬德'],en:['Kaifeng','door gods','woodblock printing','New Year customs','Qin Qiong Jingde'],ja:['開封','門神','木版印刷','正月習慣','秦瓊敬徳'],ko:['카이펑','문신','목판인쇄','설날풍습','진경경덕']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'朱仙镇木版年画是中国木版年画的鼻祖，产于河南开封朱仙镇，始于北宋，盛于明清，距今已有千年历史。它以梨木雕版、水色套印，线条粗犷豪放、色彩鲜艳浓烈，题材多为门神、灶神等民间信仰形象，构图饱满，具有极强的装饰性和民俗内涵。鲁迅先生曾盛赞其"线条粗健有力"。',
+      en:'Zhuxian Town woodblock New Year prints are the ancestor of Chinese woodblock prints, produced in Zhuxian Town, Kaifeng, Henan. Dating back to the Northern Song Dynasty and flourishing in Ming-Qing, they have over 1,000 years of history. Using pear wood carving and watercolor overprinting, with bold lines and vivid colors, themes include door gods, kitchen gods, and other folk deities. Lu Xun praised their "strong, vigorous lines."',
+      ja:'朱仙鎮木版年画は中国木版年画の始祖で、河南省開封市朱仙鎮で製作され、北宋に始まり明清に隆盛、千年以上の歴史があります。梨の木版を用いた水色多色刷りで、線は力強く豪放、色彩は鮮やか。題材は門神·竈神などの民間信仰が中心。魯迅は「線が力強い」と称賛しました。',
+      ko:'주셴전 목판 연화는 중국 목판 연화의 시초로, 허난성 카이펑 주셴전에서 제작되며 북송에서 시작되어 명청 시대에 번성하여 천 년 이상의 역사를 가지고 있습니다. 배나무 판각과 수채 다색 인쇄를 사용하며, 굵고 대담한 선과 선명한 색채가 특징입니다. 문신, 조왕신 등 민간 신앙을 주제로 합니다.',
+    },
+    funFact:{
+      zh:'古代人贴门神可不是为了装饰——是真的相信秦琼和尉迟恭两位大将能"远程办公"帮你看家护院！这可能是人类最早的"家庭安防系统"，物美价廉还不用充电！🚪',
+      en:'Ancient people didn\'t paste door gods for decoration — they genuinely believed Generals Qin Qiong and Yuchi Gong could "work remotely" to guard their homes! Possibly humanity\'s earliest "home security system" — affordable and no batteries needed! 🚪',
+      ja:'昔の人は門神を飾りのためではなく、秦瓊と尉遲恭の二人の大将が「リモートで」家を守ってくれると本気で信じて貼っていました！人類最古の「ホームセキュリティシステム」かも——安くて充電不要！🚪',
+      ko:'옛날 사람들은 문신을 장식용으로 붙인 게 아니라, 진경과 울지공 두 장군이 "원격 근무"로 집을 지켜준다고 진심으로 믿었습니다! 인류 최초의 "홈 시큐리티 시스템"일지도 — 저렴하고 충전도 필요 없음! 🚪',
+    },
+    related:[5,12,13,10],
+  },
+  {
+    id:5,
+    category:'craft',
+    title:{zh:'汴绣',en:'Bian Embroidery (Kaifeng Embroidery)',ja:'汴繡',ko:'볜 자수'},
+    titleZh:'汴绣 · Bian Embroidery',
+    keywords:{zh:['开封','刺绣','宋代','宫廷工艺','双面绣'],en:['Kaifeng','embroidery','Song Dynasty','court craft','double-sided embroidery'],ja:['開封','刺繡','宋代','宮廷工芸','両面刺繍'],ko:['카이펑','자수','송대','궁정공예','양면자수']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'汴绣是河南开封的传统刺绣艺术，因开封古称"汴京"而得名。汴绣源于宋代宫廷刺绣，以针法细密、色彩典雅、构图严谨著称，尤以仿古画绣最为精绝。《清明上河图》汴绣版是其代表作，将宋代名画以丝线重新演绎。汴绣与苏绣、湘绣、粤绣、蜀绣并称为中国五大名绣之一。',
+      en:'Bian Embroidery is a traditional embroidery art from Kaifeng, Henan, named after the ancient name "Bianjing." Originating from Song Dynasty court embroidery, it is known for fine stitching, elegant colors, and meticulous composition, excelling especially in reproducing classical paintings in silk. Its masterpiece is the embroidered version of "Along the River During Qingming Festival."',
+      ja:'汴繡は河南省開封の伝統刺繍芸術で、開封の古名「汴京」に因みます。宋代宮廷刺繍に由来し、細かい針目、典雅な色彩、緻密な構図が特徴で、特に古画再現刺繍に優れています。代表作の「清明上河図」刺繍版は絹糸で宋代の名画を見事に再現しています。',
+      ko:'볜 자수는 허난성 카이펑의 전통 자수 예술로, 카이펑의 옛 이름 "볜징"에서 이름을 따왔습니다. 송대 궁정 자수에서 유래했으며, 섬세한 바늘땀, 우아한 색채, 엄격한 구도가 특징이며, 특히 고화 재현 자수에 뛰어납니다. 「청명상하도」 자수판이 대표작입니다.',
+    },
+    funFact:{
+      zh:'汴绣绣娘有句自嘲："一幅《清明上河图》绣三年，绣完觉得自己比张择端还懂北宋街道规划！"据说老绣娘能从绣品里看出哪个摊位生意最好——"这个角落针脚太密，肯定是卖小吃的热门档口！"',
+      en:'Bian embroiderers joke: "Spend three years embroidering one \'Along the River,\' and you\'ll know Northern Song urban planning better than Zhang Zeduan!" Master embroiderers can reportedly tell which stalls were most popular — "This corner has the densest stitches, must be a hot snack stand!"',
+    },
+    related:[4,6,7,8],
+  },
+  {
+    id:6,
+    category:'craft',
+    title:{zh:'钧瓷',en:'Jun Porcelain',ja:'鈞窯（ジュンヤオ）',ko:'준 도자기'},
+    titleZh:'钧瓷 · Jun Porcelain',
+    keywords:{zh:['禹州','钧窑','窑变','铜红釉','入窑一色出窑万彩'],en:['Yuzhou','Jun Kiln','kiln transmutation','copper-red glaze'],ja:['禹州','鈞窯','窯変','銅紅釉','入窯一色出窯万彩'],ko:['위저우','준요','요변','동홍유','입요일색출요만채']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'钧瓷产于河南禹州，为中国宋代五大名窑之一，以"入窑一色，出窑万彩"的神奇窑变著称。钧瓷始烧于唐代，兴盛于北宋，以铜红釉为标志性创举，打破了中国瓷器"南青北白"的单一格局。其釉色千变万化，红中透紫、紫中藏青、青中寓白，被誉为"黄金有价钧无价"。',
+      en:'Jun Porcelain, produced in Yuzhou, Henan, is one of the Five Great Kilns of the Song Dynasty, famous for its magical "kiln transmutation" — "one color goes in, ten thousand colors come out." Originating in the Tang Dynasty and flourishing in Northern Song, its copper-red glaze broke the monotony of Chinese ceramics. Its glazes shift endlessly: red revealing purple, purple hiding blue, blue cradling white.',
+      ja:'鈞窯は河南省禹州で産し、宋代五大名窯の一つで、「窯に入れる時は一色、出る時は万彩」といわれる神秘的な窯変で知られます。唐代に始まり北宋に隆盛。銅紅釉は画期的な創出で、中国陶磁器の「南青北白」という単一の構図を打破しました。釉色は千変万化し「黄金に価あり、鈞に価なし」と称されます。',
+      ko:'준 도자기는 허난성 위저우에서 생산되며, 송대 5대 명요 중 하나로, "가마에 들어갈 때는 한 색, 나올 때는 만 가지 색"이라는 신비로운 요변으로 유명합니다. 당대에 시작되어 북송에 번성했으며, 동홍유는 중국 도자기의 "남청북백" 단일 구도를 깨뜨린 획기적 창안이었습니다.',
+    },
+    funFact:{
+      zh:'钧瓷的窑变完全是"看天吃饭"——古代窑工烧钧瓷前要祭拜窑神，成功率不到三成。所以传世钧瓷件件孤品，烧成了是艺术品，烧砸了就是"抽象派花盆"。有个玩笑说：鉴别真钧瓷的方法就是——美的让人窒息的，就是钧瓷！🏺',
+      en:'Jun porcelain kiln transmutation was pure luck — ancient potters prayed to the kiln god before firing, with less than 30% success. Every surviving piece is unique; failures became "abstract art flower pots." A joke goes: to identify real Jun porcelain — if it\'s breathtakingly beautiful, it\'s Jun! 🏺',
+    },
+    related:[7,8,4,5],
+  },
+  {
+    id:7,
+    category:'craft',
+    title:{zh:'汝瓷',en:'Ru Porcelain',ja:'汝窯（ルーヤオ）',ko:'루 도자기'},
+    titleZh:'汝瓷 · Ru Porcelain',
+    keywords:{zh:['汝州','汝窑','天青釉','蝉翼纹','宋徽宗'],en:['Ruzhou','Ru Kiln','sky-blue glaze','cicada-wing crackle','Emperor Huizong'],ja:['汝州','汝窯','天青釉','蝉の羽文様','宋徽宗'],ko:['루저우','루요','천청유','매미날개문','송휘종']},
+    source:'国家级非物质文化遗产名录 (第三批, 2011)',
+    desc:{
+      zh:'汝瓷产于河南汝州，位居宋代五大名窑之首，有"汝窑为魁"之誉。汝瓷以天青釉色最为名贵，釉面莹润如玉，有"雨过天青云破处"的诗意形容。汝瓷胎体轻薄、造型简约典雅，釉面有自然开片的"蝉翼纹"。传世汝瓷极为稀少，全球仅存不足百件，件件堪称国宝。宋徽宗曾亲自督造。',
+      en:'Ru Porcelain, from Ruzhou, Henan, is ranked first among the Five Great Kilns of the Song Dynasty, hailed as "the supreme kiln." Its most prized color is sky-blue glaze, lustrous as jade, poetically described as "the sky after rain, where clouds break." With thin bodies, elegant simplicity, and natural "cicada-wing" crackle patterns, fewer than 100 authentic Ru pieces survive worldwide.',
+      ja:'汝窯は河南省汝州で産し、宋代五大名窯の筆頭で「汝窯を魁とす」と称されます。最も貴重な天青釉は玉のように艶やかで、「雨過ぎ天青く雲破れる処」と詩的に形容されます。胎体は薄く軽やかで、造型は簡素且つ典雅。自然に入った「蝉の羽文様」が特徴で、現存する伝世品は世界で100点に満たず、すべて国宝級です。',
+      ko:'루 도자기는 허난성 루저우에서 생산되며, 송대 5대 명요 중 으뜸으로 "루요가 최고"라는 명성을 가집니다. 가장 귀중한 천청유는 옥처럼 윤기 있고 "비 온 뒤 하늘이 맑아지는 순간"의 색으로 묘사됩니다. 얇은 태토, 우아한 단순함, 자연적인 "매미날개 균열"이 특징입니다. 전 세계에 100점 미만만 현존합니다.',
+    },
+    funFact:{
+      zh:'汝瓷传世极少，不是因为做不出来，而是因为宋徽宗的"甲方要求"太高——"天青色等烟雨，而我在等你"的审美，让窑工们差点集体辞职。据说烧100件只留1件，其余全砸了！现在拍卖行出一件汝瓷，能换一座小城市。💎',
+      en:'Ru porcelain is rare because Emperor Huizong was the ultimate "picky client" — his aesthetic standards were so high (literally "sky-blue waiting for the misty rain") that potters nearly quit en masse. Out of 100 pieces, only 1 was kept; the rest were smashed! Today one Ru piece at auction could buy a small city. 💎',
+    },
+    related:[6,8,4,5],
+  },
+  {
+    id:8,
+    category:'craft',
+    title:{zh:'洛阳唐三彩',en:'Luoyang Tang Sancai (Tri-colored Glazed Pottery)',ja:'洛陽唐三彩',ko:'뤄양 당삼채'},
+    titleZh:'洛阳唐三彩 · Luoyang Tang Sancai',
+    keywords:{zh:['洛阳','唐代','三彩釉','明器','丝绸之路'],en:['Luoyang','Tang Dynasty','tri-color glaze','tomb figurines','Silk Road'],ja:['洛陽','唐代','三彩釉','明器','シルクロード'],ko:['뤄양','당대','삼채유','명기','실크로드']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'洛阳唐三彩是唐代盛行的一种低温铅釉陶器，因以黄、绿、白三色为主而得名。它以洛阳为中心产地，主要用于随葬明器，造型涵盖人物俑、动物俑、器皿等，尤以骆驼俑和马俑最具代表性，生动记录了丝绸之路的繁荣景象。唐三彩釉色流动交融、绚丽斑斓，是唐代盛世的艺术缩影。',
+      en:'Luoyang Tang Sancai is a low-fired lead-glazed pottery popular in the Tang Dynasty, named after its three dominant colors: yellow, green, and white. Centered in Luoyang, it was primarily used for tomb figurines, including human figures, animals, and vessels — camel and horse figures are most iconic, vividly capturing Silk Road prosperity. Its flowing, iridescent glazes epitomize Tang Dynasty splendor.',
+      ja:'洛陽唐三彩は唐代に盛行した低温鉛釉陶器で、黄·緑·白の三色を主とすることから名付けられました。洛陽を中心に生産され、主に副葬品として使われ、人物俑·動物俑·器皿など多岐にわたります。特に駱駝俑と馬俑が代表的で、シルクロードの繁栄を生き生きと記録しています。流動し交じり合う釉色は唐代盛世の芸術的縮図です。',
+      ko:'뤄양 당삼채는 당대에 유행한 저온 연유 도기로, 황·녹·백 삼색이 주를 이루어 이름 지어졌습니다. 뤄양을 중심으로 생산되었으며 주로 부장품으로 사용되었고, 인물용, 동물용, 그릇 등 다양한 형태가 있습니다. 특히 낙타용과 말용이 가장 대표적이며 실크로드의 번영을 생생하게 기록하고 있습니다.',
+    },
+    funFact:{
+      zh:'唐三彩虽然是随葬品，但现代人把它当高档艺术品摆在客厅。唐代人知道了一定会说："这是我们埋在地下的东西啊！"——这大概就是最早的"出土文物转正"案例吧。不过话说回来，唐三彩的马确实比现代公园的雕塑好看多了！🐎',
+      en:'Though originally tomb goods, modern people display Tang Sancai as high-end art in living rooms. Tang people would exclaim: "We buried those underground!" — perhaps the earliest case of "grave goods getting a promotion." But honestly, those Tang horses look way better than modern park sculptures! 🐎',
+    },
+    related:[6,7,11,14],
+  },
+  {
+    id:9,
+    category:'craft',
+    title:{zh:'南阳玉雕',en:'Nanyang Jade Carving',ja:'南陽玉彫刻',ko:'난양 옥조각'},
+    titleZh:'南阳玉雕 · Nanyang Jade Carving',
+    keywords:{zh:['南阳','独山玉','镇平','玉雕工艺','中国玉雕之乡'],en:['Nanyang','Dushan jade','Zhenping','jade carving craft'],ja:['南陽','独山玉','鎮平','玉彫刻工芸'],ko:['난양','두산옥','전핑','옥조각공예']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'南阳玉雕以独山玉为主要原料，历史悠久，可追溯至新石器时代。南阳独山是中国四大名玉产地之一，镇平县被誉为"中国玉雕之乡"。南阳玉雕工艺精湛，集圆雕、浮雕、透雕、镂空雕等技法于一身，题材涵盖人物、花鸟、山水、器皿等，作品远销海内外。',
+      en:'Nanyang jade carving uses Dushan jade as its primary material, with a history tracing back to the Neolithic era. Dushan is one of China\'s four famous jade sources, and Zhenping County is known as the "Jade Carving Capital of China." Nanyang jade carvers excel in round carving, relief, openwork, and hollow carving, covering themes from figures to landscapes.',
+      ja:'南陽玉彫刻は独山玉を主原料とし、新石器時代まで遡る長い歴史を持ちます。南陽独山は中国四大名玉の産地の一つで、鎮平県は「中国玉彫刻の郷」と称されます。南陽の玉彫刻は丸彫り·浮き彫り·透かし彫り·くり抜き彫りなどの技法を駆使し、人物·花鳥·山水·器皿など多様な題材を扱います。',
+      ko:'난양 옥조각은 두산옥을 주원료로 하며, 역사는 신석기 시대로 거슬러 올라갑니다. 난양 두산은 중국 4대 명옥 산지 중 하나이며, 전핑현은 "중국 옥조각의 고향"으로 불립니다. 난양 옥조각은 환조, 부조, 투조, 공조 등 다양한 기법을 구사하여 인물, 화훼, 산수, 그릇 등 다양한 주제를 다룹니다.',
+    },
+    funFact:{
+      zh:'镇平人常说："镇平不产玉，却成了玉雕之乡"——意思是镇平本身没有玉矿，但全国各地的玉石都跑到镇平来"整容"。这应该是中国最早的"来料加工"产业模式，而且镇平师傅看一眼石头就知道"你适合当观音还是适合当貔貅"！💎',
+      en:'Zhenping people say: "Zhenping produces no jade, yet became the jade capital" — meaning jade stones from all over China come to Zhenping for "cosmetic surgery." This might be China\'s earliest "toll manufacturing" model! And a Zhenping master can tell at a glance whether a stone "should become Guanyin or a Pixiu beast." 💎',
+    },
+    related:[6,7,8,20],
+  },
+  {
+    id:10,
+    category:'food',
+    title:{zh:'信阳毛尖茶制作技艺',en:'Xinyang Maojian Tea Making Techniques',ja:'信陽毛尖茶製造技術',ko:'신양 마오젠 차 제조 기법'},
+    titleZh:'信阳毛尖茶制作技艺 · Xinyang Maojian Tea',
+    keywords:{zh:['信阳','毛尖','绿茶','炒制','中国十大名茶'],en:['Xinyang','Maojian','green tea','pan-firing','Top Ten Chinese Teas'],ja:['信陽','毛尖','緑茶','炒製','中国十大銘茶'],ko:['신양','마오젠','녹차','볶음제조','중국10대명차']},
+    source:'国家级非物质文化遗产名录 (第四批, 2014)',
+    desc:{
+      zh:'信阳毛尖是中国十大名茶之一，产于河南信阳大别山区，唐代即为贡茶。其制作技艺包括采摘、摊晾、杀青、揉捻、理条、烘干等多道工序，尤以"生锅"（杀青）和"熟锅"（理条）的双锅炒制工艺最具特色。信阳毛尖外形细圆光直、白毫满披，汤色嫩绿明亮，香气清高持久。',
+      en:'Xinyang Maojian is one of China\'s Top Ten Famous Teas, produced in the Dabie Mountains of Xinyang, Henan, a tribute tea since the Tang Dynasty. Its craft involves picking, withering, pan-firing, rolling, shaping, and drying — the dual-pan technique ("raw pan" for de-enzyming, "ripe pan" for shaping) is distinctive. The tea features fine, straight leaves covered in white down, with bright green infusion and a crisp, lasting aroma.',
+      ja:'信陽毛尖は中国十大銘茶の一つで、河南省信陽の大別山で生産され、唐代から貢茶とされてきました。摘採·萎凋·殺青·揉捻·整形·乾燥など多工程から成り、特に「生鍋」（殺青）と「熟鍋」（整形）の二重鍋炒製技術が特徴的。茶葉は細くまっすぐで白毫が密生し、水色は嫩緑色で明るく、香気は清らかで高く持続的です。',
+      ko:'신양 마오젠은 중국 10대 명차 중 하나로, 허난성 신양 다볘산맥에서 생산되며 당대부터 공차로 지정되었습니다. 채엽, 위조, 살청, 유념, 이조, 건조 등 여러 공정을 거치며, 특히 "생솥"(살청)과 "숙솥"(이조)의 이중 솥볶음 공정이 가장 특징적입니다. 차잎은 가늘고 곧으며 백호가 빽빽하고, 탕색은 연녹색으로 밝고, 향기는 맑고 오래 지속됩니다.',
+    },
+    funFact:{
+      zh:'信阳毛尖的"毛尖"不是指茶叶尖尖上有毛——虽然确实有白毫！茶农说，最好的毛尖要在清明前采摘，"明前茶，贵如金"，一斤顶级毛尖要采6-8万个芽头。换算下来，每喝一杯茶，就有大约3000个芽头为你"牺牲"了。🍵',
+      en:'"Maojian" doesn\'t just mean "hairy tips" — though the white down is real! Farmers say the best Maojian is picked before Qingming Festival: "Pre-Qingming tea is precious as gold." One pound uses 60,000-80,000 buds — meaning every cup you drink, about 3,000 buds "sacrificed" for you. 🍵',
+    },
+    related:[11,17],
+  },
+  {
+    id:11,
+    category:'food',
+    title:{zh:'洛阳水席',en:'Luoyang Water Banquet',ja:'洛陽水席',ko:'뤄양 수연(물잔치)'},
+    titleZh:'洛阳水席 · Luoyang Water Banquet',
+    keywords:{zh:['洛阳','水席','二十四道菜','汤水','武则天'],en:['Luoyang','water banquet','24 courses','soup-based','Wu Zetian'],ja:['洛陽','水席','二十四品','スープ料理','武則天'],ko:['뤄양','수연','24가지요리','탕요리','무측천']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'洛阳水席是河南洛阳的传统宴席，始于唐代，是中国迄今保留最完整、历史最悠久的宴席之一。所谓"水席"，一是指所有热菜都有汤水，二是指菜品如流水般一道接一道上桌。全套水席共24道菜，分为前八品（冷盘）、中八品（热菜）、后八品（饭菜），讲究荤素搭配、酸甜苦辣俱全。',
+      en:'The Luoyang Water Banquet is a traditional feast dating to the Tang Dynasty, one of China\'s most complete and oldest surviving banquet traditions. "Water banquet" means all hot dishes have soup, and dishes flow like water continuously. The full banquet has 24 courses: eight cold appetizers, eight hot mains, and eight side dishes — balancing meat/vegetable and all five flavors.',
+      ja:'洛陽水席は唐代に遡る伝統的な宴席で、中国で最も完璧に保存された最古の宴席形式の一つです。「水席」とは、全ての温菜にスープが添えられ、料理が水の如く次々と供されることを意味します。全24品で構成され、前八品（冷菜）·中八品（温菜）·後八品（飯菜）に分かれ、五味の調和を重視します。',
+      ko:'뤄양 수연은 당대로 거슬러 올라가는 전통 연회로, 중국에서 가장 완전하게 보존된 가장 오래된 연회 형식 중 하나입니다. "수연"이란 모든 뜨거운 요리에 국물이 있고, 요리가 물 흐르듯 계속 나오는 것을 의미합니다. 총 24가지 요리로 구성되며 전8품(냉채), 중8품(온채), 후8품(반찬)으로 나뉩니다.',
+    },
+    funFact:{
+      zh:'洛阳水席24道菜吃下来大概需要2-3小时——这在唐代叫"吃饭"，放现在这简直是"马拉松式饮食挑战"！传说武则天当年在洛阳吃水席，吃到第20道的时候，她问："还有几道？"御厨说："回陛下，还剩4道。"武则天："……来人，给朕上消食片！"🍲',
+      en:'A full Water Banquet takes 2-3 hours — in Tang times that was "dinner," today it\'s a "culinary marathon"! Legend says Wu Zetian, by course 20, asked "How many left?" The chef replied: "Four more, Your Majesty." Wu Zetian: "...Bring me digestive tablets!" 🍲',
+    },
+    related:[10,8,12],
+  },
+  {
+    id:12,
+    category:'craft',
+    title:{zh:'浚县泥咕咕',en:'Xunxian Clay Whistles (Nigugu)',ja:'浚県泥咕咕',ko:'쉰현 니구구(진흙 피리)'},
+    titleZh:'浚县泥咕咕 · Xunxian Clay Whistles',
+    keywords:{zh:['浚县','泥玩具','民间泥塑','彩绘','哨子'],en:['Xunxian','clay toys','folk clay sculpture','painted','whistle'],ja:['浚県','泥玩具','民間泥塑','彩色','笛'],ko:['쉰현','진흙장난감','민간점토조각','채색','호루라기']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'浚县泥咕咕是河南浚县的传统民间泥塑玩具，因吹之可发出"咕咕"声而得名，历史可追溯到隋唐时期。它以当地黏土为原料，经捶泥、塑形、阴干、彩绘等工序制成，造型以人物、动物为主，色彩鲜艳、造型夸张、生动有趣，是中原地区最具代表性的民间玩具之一。',
+      en:'Xunxian Nigugu are traditional folk clay whistle toys from Xunxian, Henan, named after the "gu-gu" sound they make when blown. Dating back to the Sui-Tang period, they are made from local clay through pounding, shaping, air-drying, and painting. Figures include characters and animals, with vivid colors and exaggerated, playful forms — among the most iconic folk toys of the Central Plains.',
+      ja:'浚県泥咕咕は河南省浚県の伝統的な民間泥塑玩具で、吹くと「グーグー」という音が出ることから名付けられました。歴史は隋唐時代にまで遡り、地元の粘土を原料に、叩き·成形·陰干し·彩色の工程を経て作られます。人物や動物を主な題材とし、色彩豊かで誇張された生き生きとした造型が特徴です。',
+      ko:'쉰현 니구구는 허난성 쉰현의 전통 민간 점토 호루라기 장난감으로, 불면 "구구" 소리가 나서 이름 지어졌습니다. 역사는 수당 시대로 거슬러 올라가며, 현지 점토를 원료로 하여 두드리기, 성형, 음건, 채색 등의 공정을 거쳐 만들어집니다. 인물과 동물이 주요 소재이며, 선명한 색채와 과장된 생동감 있는 형태가 특징입니다.',
+    },
+    funFact:{
+      zh:'泥咕咕可能是世界上最古老的"减压玩具"——隋唐时期的小朋友就在玩了！当代人捏泡泡膜解压，古代小朋友吹泥咕咕解压，原理都是"发出奇怪的声音让自己开心"。而且泥咕咕只要几块钱一个，可能是性价比最高的非遗产品！🎵',
+      en:'Nigugu might be the world\'s oldest "stress-relief toy" — kids were playing with them during the Sui-Tang era! Modern people pop bubble wrap, ancient kids blew clay whistles — same principle: "make weird sounds to feel better." And at just a few yuan each, it\'s probably the best value ICH product ever! 🎵',
+    },
+    related:[13,4,20],
+  },
+  {
+    id:13,
+    category:'craft',
+    title:{zh:'淮阳泥泥狗',en:'Huaiyang Clay Dogs (Ninigou)',ja:'淮陽泥泥狗',ko:'화이양 니니거우(진흙 개)'},
+    titleZh:'淮阳泥泥狗 · Huaiyang Clay Dogs',
+    keywords:{zh:['淮阳','太昊陵','图腾崇拜','黑底彩绘','泥玩具'],en:['Huaiyang','Taihao Mausoleum','totem worship','black-base painted','clay toys'],ja:['淮陽','太昊陵','トーテム崇拝','黒地彩色','泥玩具'],ko:['화이양','태호릉','토템숭배','흑지채색','진흙장난감']},
+    source:'国家级非物质文化遗产名录 (第三批, 2011)',
+    desc:{
+      zh:'淮阳泥泥狗是河南淮阳的传统泥塑玩具，与太昊伏羲陵祭祀密切相关，被称为"活化石"般的远古图腾艺术遗存。泥泥狗以黑底彩绘为特征，造型涵盖狗、猴、鸟、鱼等各种动物，形态奇异、夸张古朴。每年太昊陵庙会期间，泥泥狗是必不可少的祭祀品和吉祥物，承载着古老的生殖崇拜和生命崇拜观念。',
+      en:'Huaiyang Ninigou are traditional clay toys from Huaiyang, Henan, closely linked to the Taihao Fuxi Mausoleum rituals. Known as "living fossil" relics of ancient totem art, they feature black-base painted designs with strange, exaggerated animal forms — dogs, monkeys, birds, fish. Essential ritual objects and mascots at the annual Taihao Temple Fair, they embody ancient fertility and life worship.',
+      ja:'淮陽泥泥狗は河南省淮陽の伝統的な泥塑玩具で、太昊伏羲陵の祭祀と密接に関連し、「生きた化石」のような太古のトーテム芸術の遺存とされています。黒地に彩色を施した特徴を持ち、犬·猿·鳥·魚など様々な動物を奇妙で誇張された形状で表現。毎年の太昊陵廟会では欠かせない祭祀品であり吉祥物で、古代の生殖崇拝や生命崇拝を伝えています。',
+      ko:'화이양 니니거우는 허난성 화이양의 전통 점토 장난감으로, 태호복희릉 제사와 밀접하게 관련되어 있으며 "살아있는 화석"과 같은 고대 토템 예술의 유물입니다. 흑지채색이 특징이며, 개, 원숭이, 새, 물고기 등 다양한 동물을 기이하고 과장된 형태로 표현합니다. 매년 태호릉 묘회 기간 동안 필수적인 제사품이자 마스코트입니다.',
+    },
+    funFact:{
+      zh:'泥泥狗的名字虽然带"狗"，但其实什么动物都有——堪称古代版的"动物森友会"！而且黑底彩绘的风格，放在今天绝对是"暗黑系手办"的鼻祖。据说买泥泥狗回家能辟邪保平安，这比请风水先生便宜多了！🐕',
+      en:'Despite the name "clay dog," these toys feature all kinds of animals — basically the ancient version of "Animal Crossing"! And that black-base colorful style? Definitely the ancestor of today\'s "dark aesthetic collectibles." Buying one for home protection is way cheaper than hiring a feng shui master! 🐕',
+    },
+    related:[12,17,4,20],
+  },
+  {
+    id:14,
+    category:'festival',
+    title:{zh:'宝丰马街书会',en:'Baofeng Majie Storytelling Fair',ja:'宝豊馬街書会',ko:'바오펑 마제 스토리텔링 축제'},
+    titleZh:'宝丰马街书会 · Majie Storytelling Fair',
+    keywords:{zh:['宝丰','马街','说书','曲艺','民间艺术节'],en:['Baofeng','Majie','storytelling','folk performing arts','folk art festival'],ja:['宝豊','馬街','講談','曲芸','民間芸術祭'],ko:['바오펑','마제','설서','곡예','민간예술축제']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'宝丰马街书会是河南宝丰县马街村的传统民间曲艺盛会，每年农历正月十三举行，已有700余年历史，被誉为"中国曲艺文化的活化石"。来自全国各地的说书艺人汇聚于此，以天为幕、以地为台，说书亮艺、交流切磋，参会艺人最多时达数千人，听众数十万，场面极为壮观。',
+      en:'The Majie Storytelling Fair is a traditional folk performing arts gathering in Majie Village, Baofeng County, Henan, held on the 13th day of the first lunar month each year with over 700 years of history. Hailed as a "living fossil of Chinese folk performing arts," it gathers storytellers from across China who perform under the open sky, with thousands of performers and hundreds of thousands of spectators at its peak.',
+      ja:'宝豊馬街書会は河南省宝豊県馬街村の伝統的な民間曲芸の祭典で、毎年旧暦正月十三日に開催され、700年以上の歴史を持ち、「中国曲芸文化の生きた化石」と称されます。全国各地から集まった講談師たちが、天を幕に地を舞台として芸を披露し交流します。最盛期には数千人の演者と数十万人の観客が集まり圧巻の光景です。',
+      ko:'바오펑 마제 스토리텔링 축제는 허난성 바오펑현 마제촌의 전통 민간 곡예 집회로, 매년 음력 정월 13일에 개최되며 700년 이상의 역사를 가지고 있습니다. "중국 곡예 문화의 살아있는 화석"으로 불리며, 전국 각지에서 모인 이야기꾼들이 하늘을 막으로, 땅을 무대로 삼아 예술을 선보이고 교류합니다. 최성기에는 수천 명의 공연자와 수십만 명의 관객이 모입니다.',
+    },
+    funFact:{
+      zh:'马街书会号称"露天最大脱口秀大会"——700年不间断，比《脱口秀大会》历史悠久多了！而且演员不用买票进场，观众不用抢票，风吹日晒雨淋照样演。说书人说："只要还有人听，下刀子也来说！"这敬业精神，让当代打工人汗颜。🎤',
+      en:'The Majie Fair is basically the "world\'s largest open-air talk show" — running 700 years nonstop, way older than any modern comedy show! No tickets needed for performers or audience, and they perform rain or shine. Storytellers say: "As long as there are ears to listen, we\'ll come even if it\'s raining knives!" Now that\'s dedication! 🎤',
+    },
+    related:[15,16,2,17],
+  },
+  {
+    id:15,
+    category:'performing',
+    title:{zh:'河洛大鼓',en:'Heluo Big Drum (Heluo Dagu)',ja:'河洛大鼓',ko:'허뤄 대고'},
+    titleZh:'河洛大鼓 · Heluo Big Drum',
+    keywords:{zh:['河洛','大鼓','说唱','洛阳','曲艺'],en:['Heluo','big drum','story-singing','Luoyang','folk performance'],ja:['河洛','大鼓','説唱','洛陽','曲芸'],ko:['허뤄','대고','설창','뤄양','곡예']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'河洛大鼓是流行于河南洛阳、巩义一带的传统说唱艺术，因发源于河洛地区而得名。表演者自击鼓板、边说边唱，唱腔高亢激昂、节奏明快，语言通俗生动，内容多为历史演义、民间故事。河洛大鼓融合了河南坠子、山东大鼓等元素，是中原说唱艺术的代表，素有"中原鼓魂"之誉。',
+      en:'Heluo Dagu is a traditional story-singing art popular in the Luoyang-Gongyi area of Henan, named after the Heluo (Yellow River-Luo River) region. Performers accompany themselves on drum and clappers while narrating and singing with powerful, rhythmic vocals in lively vernacular. Blending elements from Henan Zhuizi and Shandong Dagu, it is hailed as the "soul of Central Plains drum music."',
+      ja:'河洛大鼓は河南省洛陽·鞏義一帯で親しまれている伝統的な説唱芸術で、河洛地域に発祥したことから名付けられました。演者は自ら太鼓と拍子木を打ちながら語り歌い、高らかで力強い歌唱、明快なリズム、通俗的で生き生きとした言葉が特徴です。河南墜子や山東大鼓の要素を融合した中原説唱芸術の代表格です。',
+      ko:'허뤄 대고는 허난성 뤄양-궁이 일대에서 유행하는 전통 설창 예술로, 허뤄(황하-뤄허) 지역에서 발원하여 이름 지어졌습니다. 공연자는 직접 북과 박자를 치면서 이야기하고 노래하며, 고양되고 힘찬 창법, 경쾌한 리듬, 통속적이고 생생한 언어가 특징입니다. 허난 주이쯔와 산둥 대고의 요소를 융합한 중원 설창 예술의 대표입니다.',
+    },
+    funFact:{
+      zh:'河洛大鼓的艺人有个绝活——一个人就是一支乐队：左手打板、右手敲鼓、嘴里唱着词、眼睛里还带着表情！堪称古代"一人乐团"。他们能在没有任何提词器的情况下，连唱三天三夜不带重样的。这种记忆力，让提词器依赖症患者深感惭愧。🥁',
+      en:'Heluo Dagu artists have a superpower — one person IS the band: left hand on clappers, right hand on drum, mouth singing, eyes emoting! The original "one-person band." They can sing for three days straight without repeating a story and without a teleprompter. Try that, modern performers! 🥁',
+    },
+    related:[16,14,2],
+  },
+  {
+    id:16,
+    category:'performing',
+    title:{zh:'河南坠子',en:'Henan Zhuizi (Ballad Singing)',ja:'河南墜子',ko:'허난 주이쯔(발라드 노래)'},
+    titleZh:'河南坠子 · Henan Zhuizi',
+    keywords:{zh:['坠胡','说唱','曲艺','中原','民间艺术'],en:['Zhuihu fiddle','ballad singing','folk performing arts','Central Plains'],ja:['墜胡','説唱','曲芸','中原','民間芸術'],ko:['주후','설창','곡예','중원','민간예술']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'河南坠子是流行于河南及周边省份的说唱艺术，因以坠胡为主要伴奏乐器而得名。它形成于清末，唱腔婉转优美，兼具叙事与抒情功能，传统曲目包括《杨家将》《水浒传》等长篇大书，也有短篇幽默段子。河南坠子语言质朴、乡土气息浓厚，深受中原百姓喜爱。',
+      en:'Henan Zhuizi is a ballad singing art popular in Henan and surrounding provinces, named after its main instrument, the Zhuihu (a two-stringed fiddle). Formed in the late Qing Dynasty, its melodies are melodious and expressive, covering long narratives like "Generals of the Yang Family" and "Water Margin," as well as humorous short pieces. Its earthy, rustic language endears it to Central Plains audiences.',
+      ja:'河南墜子は河南省および周辺省で親しまれている説唱芸術で、主伴奏楽器の「墜胡」に因んで名付けられました。清末に形成され、美しく婉曲な旋律で叙事と叙情を兼ね備え、「楊家将」「水滸伝」などの長編や短いユーモア演目もあります。素朴で郷土色豊かな言葉遣いが中原の民衆に愛されています。',
+      ko:'허난 주이쯔는 허난성 및 주변 지역에서 유행하는 설창 예술로, 주요 반주 악기인 주후(2현 호궁)의 이름을 따서 명명되었습니다. 청말에 형성되었으며, 아름답고 구슬픈 선율로 서사와 서정을 겸비하고, 「양가장」, 「수호전」 등의 장편 대작과 짧은 유머 작품도 있습니다. 소박하고 향토적인 언어가 중원 백성들에게 사랑받고 있습니다.',
+    },
+    funFact:{
+      zh:'河南坠子的坠胡拉起来特别有喜感——两根弦、一个竹筒、一把马尾弓，就能演奏出千军万马的气势。有人形容坠胡的声音"像猫叫又像鸟鸣，但偏偏让人听得停不下来"。而且坠子艺人能用同一段旋律唱不同的故事，堪称古代的"旋律模板复用大师"。🎻',
+      en:'The Zhuihu fiddle is wonderfully quirky — two strings, a bamboo tube, and a horsehair bow can conjure the sound of thousands of galloping horses. Someone described its sound as "part cat, part bird, yet strangely addictive." And Zhuizi artists can sing entirely different stories to the same melody — the original "melody template reuse masters." 🎻',
+    },
+    related:[15,14,2,3],
+  },
+  {
+    id:17,
+    category:'belief',
+    title:{zh:'太昊伏羲祭典',en:'Taihao Fuxi Sacrificial Ceremony',ja:'太昊伏羲祭典',ko:'태호복희 제전'},
+    titleZh:'太昊伏羲祭典 · Fuxi Sacrificial Ceremony',
+    keywords:{zh:['淮阳','伏羲','太昊陵','人祖','祭祀大典'],en:['Huaiyang','Fuxi','Taihao Mausoleum','human ancestor','grand ritual'],ja:['淮陽','伏羲','太昊陵','人祖','祭祀大典'],ko:['화이양','복희','태호릉','인조','제사대전']},
+    source:'国家级非物质文化遗产名录 (第一批, 2006)',
+    desc:{
+      zh:'太昊伏羲祭典是河南淮阳太昊陵举行的祭祀中华人文始祖伏羲的大型仪式，每年农历二月初二至三月初三举行，已有数千年历史。伏羲被尊为"三皇之首"，创八卦、制嫁娶、教渔猎，是中华文明的奠基者。祭典包括祭拜、乐舞、巡游等仪式，每年吸引海内外数百万人参拜，是海内外华人寻根问祖的圣地。',
+      en:'The Taihao Fuxi Ceremony is a grand ritual held at Taihao Mausoleum in Huaiyang, Henan, honoring Fuxi, the progenitor of Chinese civilization. Held from the 2nd day of the 2nd lunar month to the 3rd day of the 3rd lunar month, it spans thousands of years. Fuxi, revered as the "First of the Three Sovereigns," created the Eight Trigrams, instituted marriage, and taught fishing and hunting. Millions attend annually for ancestral pilgrimage.',
+      ja:'太昊伏羲祭典は河南省淮陽の太昊陵で行われる中華民族の人文始祖伏羲を祀る大規模儀式で、毎年旧暦二月二日から三月三日にかけて執り行われ、数千年の歴史があります。伏羲は「三皇の筆頭」とされ、八卦の創出、婚姻制度の制定、漁猟の教授など、中華文明の基礎を築きました。国内外から毎年数百万人が参拝に訪れます。',
+      ko:'태호복희 제전은 허난성 화이양의 태호릉에서 중화민족의 인문 시조인 복희를 기리는 대규모 의식으로, 매년 음력 2월 2일부터 3월 3일까지 거행되며 수천 년의 역사를 가지고 있습니다. 복희는 "삼황의 으뜸"으로 추앙받으며, 팔괘 창제, 혼인 제도 제정, 어렵 교육 등 중화 문명의 기초를 닦았습니다. 매년 국내외에서 수백만 명이 참배합니다.',
+    },
+    funFact:{
+      zh:'太昊陵庙会人流量大到什么程度？单日最高达82万人次——相当于一座中等城市的人口！网友戏称这里才是真正的"宇宙中心"。来拜人祖的香客们除了祈福，还有一大爱好是买泥泥狗——"拜完人祖买个泥巴狗回家，等于把中华文明的源头打包带走。" 🛕',
+      en:'How crowded is the Taihao Mausoleum temple fair? A record 820,000 visitors in a single day — the population of a mid-sized city! Netizens joke this is the true "center of the universe." Pilgrims come to pray but also love buying Ninigou clay toys — "After paying respects to the human ancestor, bring home a clay dog, and you\'ve basically taken the source of Chinese civilization to go!" 🛕',
+    },
+    related:[13,18,17],
+  },
+  {
+    id:18,
+    category:'belief',
+    title:{zh:'黄帝故里拜祖大典',en:'Yellow Emperor Hometown Worship Ceremony',ja:'黄帝故里拜祖大典',ko:'황제 고향 배조 대전'},
+    titleZh:'黄帝故里拜祖大典 · Yellow Emperor Worship',
+    keywords:{zh:['新郑','黄帝','拜祖','炎黄子孙','三月三'],en:['Xinzheng','Yellow Emperor','ancestor worship','descendants of Yan-Huang','March 3rd'],ja:['新鄭','黄帝','祖先崇拝','炎黄子孫','三月三日'],ko:['신정','황제','조상숭배','염황자손','3월3일']},
+    source:'国家级非物质文化遗产名录 (第三批, 2011)',
+    desc:{
+      zh:'黄帝故里拜祖大典是河南新郑每年农历三月初三举行的祭拜中华人文始祖轩辕黄帝的大型典礼。新郑是黄帝出生和建都之地，拜祖传统可追溯至春秋时期。大典包括鸣炮、敬献花篮、上香、行施拜礼、恭读拜文、高唱颂歌、乐舞敬拜等九项仪程，每年吸引全球华人代表参加，是凝聚民族情感的重要仪式。',
+      en:'The Yellow Emperor Worship Ceremony is held annually on the 3rd day of the 3rd lunar month in Xinzheng, Henan, the birthplace and ancient capital of the Yellow Emperor (Huangdi). The worship tradition dates to the Spring and Autumn period. The ceremony includes cannon salutes, floral tributes, incense offering, bowing rituals, reading of eulogies, and ritual music and dance, drawing Chinese descendants from worldwide annually.',
+      ja:'黄帝故里拜祖大典は河南省新鄭市で毎年旧暦三月三日に行われる中華人文始祖·軒轅黄帝を祀る大典です。新鄭は黄帝の出生地であり建都の地で、拜祖の伝統は春秋時代まで遡ります。大典は礼砲·献花·線香·拝礼·祝文奉読·頌歌合唱·楽舞奉納など九つの儀式で構成され、毎年世界中の華人代表が参加する民族の絆を深める重要な儀式です。',
+      ko:'황제 고향 배조 대전은 허난성 신정에서 매년 음력 3월 3일에 거행되는 중화 인문 시조 헌원 황제를 기리는 대전입니다. 신정은 황제의 출생지이자 도읍지로, 배조 전통은 춘추 시대로 거슬러 올라갑니다. 예포, 헌화, 분향, 배례, 축문 낭독, 송가 제창, 악무 봉납 등 9가지 의식으로 구성되며, 매년 전 세계 화인 대표들이 참가합니다.',
+    },
+    funFact:{
+      zh:'拜祖大典最壮观的是"九项仪程"——建议当代社恐患者不要轻易尝试，因为你要在万人瞩目下行大礼。不过话说回来，全球华人同时向一个祖先"发消息"，这可能是人类历史上规模最大的"群发消息"了。每年三月三，新郑自称"全球华人朋友圈的中心"。🌏',
+      en:'The ceremony\'s nine rituals are spectacular — not recommended for the socially anxious, as you\'ll be bowing under the gaze of thousands. But think about it: Chinese people worldwide simultaneously "sending messages" to one ancestor — possibly history\'s largest group chat! Every March 3rd, Xinzheng calls itself "the center of the global Chinese social network." 🌏',
+    },
+    related:[17,13],
+  },
+  {
+    id:19,
+    category:'craft',
+    title:{zh:'洛阳宫灯',en:'Luoyang Palace Lanterns',ja:'洛陽宮灯',ko:'뤄양 궁등'},
+    titleZh:'洛阳宫灯 · Luoyang Palace Lanterns',
+    keywords:{zh:['洛阳','宫灯','元宵节','灯笼','宫廷工艺'],en:['Luoyang','palace lanterns','Lantern Festival','traditional lanterns','court craft'],ja:['洛陽','宮灯','元宵節','提灯','宮廷工芸'],ko:['뤄양','궁등','원소절','전통등','궁정공예']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'洛阳宫灯是源于东汉宫廷的传统手工灯笼制作技艺，已有近2000年历史。它以竹木为骨架、以绢纱为灯面，造型多样——有圆形的"团灯"、方形的"方灯"、六角形的"六角灯"等，灯面常绘有人物、花鸟、山水，精美绝伦。每年元宵节，洛阳满城宫灯高挂，重现"火树银花不夜天"的盛景。',
+      en:'Luoyang Palace Lanterns are a traditional lantern craft originating from the Eastern Han court, with nearly 2,000 years of history. Built with bamboo or wood frames covered in silk gauze, they come in round, square, hexagonal, and other forms, often painted with figures, flowers, birds, and landscapes. During the Lantern Festival, Luoyang is adorned with palace lanterns, recreating the ancient splendor of "fiery trees and silver flowers."',
+      ja:'洛陽宮灯は後漢の宮廷に起源を持つ伝統的な手作り提灯技術で、約2000年の歴史があります。竹や木を骨組みに絹紗を張り、円形の「団灯」、方形の「方灯」、六角形の「六角灯」など多様な形状があり、灯面には人物·花鳥·山水が描かれ精巧を極めます。毎年元宵節には洛陽中が宮灯で飾られ、「火樹銀花夜を徹す」の壮観が再現されます。',
+      ko:'뤄양 궁등은 동한 궁정에서 기원한 전통 수제 등롱 제작 기술로, 약 2,000년의 역사를 가지고 있습니다. 대나무나 나무로 뼈대를 만들고 비단 거즈를 씌워 둥근 모양, 사각형, 육각형 등 다양한 형태로 제작되며, 등면에는 인물, 화훼, 산수가 정교하게 그려집니다. 매년 원소절에는 뤄양 전역이 궁등으로 장식됩니다.',
+    },
+    funFact:{
+      zh:'洛阳宫灯有个冷知识：古代宫灯不仅是照明工具，还是"社交媒体"——灯面上画的图案能传递信息，比如画个蝙蝠代表"福到"，画条鱼代表"年年有余"。这大概就是最早的"表情包"了吧！而且宫灯匠人说，做一盏好灯笼，骨架要"九九八十一根"，少一根都不行——这就是古代的"工业标准"。🏮',
+      en:'Fun fact about palace lanterns: they weren\'t just lighting — they were "social media"! Patterns on the lantern face conveyed messages: a bat meant "blessings arrive," a fish meant "abundance year after year." The earliest emoji system! And craftsmen insist a proper lantern needs exactly 81 frame pieces — ancient "industry standards" right there! 🏮',
+    },
+    related:[4,5,8,19],
+  },
+  {
+    id:20,
+    category:'craft',
+    title:{zh:'方城石猴',en:'Fangcheng Stone Monkeys',ja:'方城石猴',ko:'팡청 석후(돌원숭이)'},
+    titleZh:'方城石猴 · Fangcheng Stone Monkeys',
+    keywords:{zh:['方城','石雕','石猴','民间工艺','滑石'],en:['Fangcheng','stone carving','stone monkeys','folk craft','talc stone'],ja:['方城','石彫','石猴','民間工芸','滑石'],ko:['팡청','석조','석후','민간공예','활석']},
+    source:'国家级非物质文化遗产名录 (第二批, 2008)',
+    desc:{
+      zh:'方城石猴是河南方城的传统石雕工艺品，以当地滑石为原料，经选料、粗雕、细刻、打磨、上色等工序制成。石猴造型生动传神，大猴背小猴、猴子抱桃等题材最受欢迎，寓意"辈辈封侯""灵猴献寿"。方城石猴自宋代即有记载，是中原民间石雕的瑰宝。',
+      en:'Fangcheng Stone Monkeys are traditional stone carvings from Fangcheng, Henan, made from local talc stone through selecting, rough carving, fine engraving, polishing, and coloring. Monkey motifs — a big monkey carrying a baby monkey or holding a peach — symbolize "promotion through generations" and "longevity." Documented since the Song Dynasty, they are gems of Central Plains folk stone carving.',
+      ja:'方城石猴は河南省方城の伝統的な石彫工芸品で、地元の滑石を原料に、選石·荒彫り·細工·研磨·着色などの工程を経て作られます。親猿が子猿を背負う「輩輩封侯」や猿が桃を抱える「霊猴献寿」などの吉祥文様が人気。宋代から記録があり、中原民間石彫の至宝です。',
+      ko:'팡청 석후는 허난성 팡청의 전통 석조 공예품으로, 현지 활석을 원료로 하여 선석, 황조, 세각, 연마, 채색 등의 공정을 거쳐 제작됩니다. 큰 원숭이가 작은 원숭이를 업은 모습, 원숭이가 복숭아를 안고 있는 모습 등이 인기 있으며, "대대손손 벼슬을 얻다" "장수를 기원하다"는 의미를 담고 있습니다. 송대부터 기록이 있습니다.',
+    },
+    funFact:{
+      zh:'方城石猴最神奇的是——它是用滑石雕刻的，这种石头质地软到可以用指甲划出痕迹！所以当地人说："咱方城的猴子不是刻出来的，是\'挠\'出来的。"而且石猴的寓意"辈辈封侯"，堪称古代最实用的"职场祝福礼物"——送一个石猴，祝你全家升官！🐒',
+      en:'The amazing thing about Fangcheng Stone Monkeys? They\'re carved from talc — a stone so soft you can scratch it with your fingernail! Locals say: "Our Fangcheng monkeys aren\'t carved, they\'re \'scratched\' out." And with their "promotion through generations" symbolism, they\'re basically the ancient version of a LinkedIn recommendation — give a stone monkey, wish someone career success forever! 🐒',
+    },
+    related:[9,12,13],
+  },
+  {
+    id:21,
+    category:'performing',
+    title:{zh:'开封盘鼓',en:'Kaifeng Pan Drum (Pangu)',ja:'開封盤鼓',ko:'카이펑 판구(북)'},
+    titleZh:'开封盘鼓 · Kaifeng Pan Drum',
+    keywords:{zh:['开封','盘鼓','鼓乐','民间舞蹈','节庆'],en:['Kaifeng','pan drum','drum music','folk dance','festival'],ja:['開封','盤鼓','鼓楽','民間舞踊','祭り'],ko:['카이펑','판구','고악','민간무용','축제']},
+    source:'国家级非物质文化遗产名录 (第三批, 2011)',
+    desc:{
+      zh:'开封盘鼓是河南开封的传统民间鼓乐舞蹈，以形似磨盘的扁圆形大鼓为特征，历史悠久，可追溯至宋代。表演时数十面盘鼓列阵齐鸣，鼓手动作刚健有力，阵型变化多端，鼓声如雷、气势磅礴。开封盘鼓常在节庆、庙会等场合表演，是中原地区最具震撼力的民间鼓乐之一。',
+      en:'Kaifeng Pan Drum is a traditional folk drum dance from Kaifeng, Henan, characterized by flat, millstone-shaped drums, with a history dating to the Song Dynasty. Performances feature dozens of drums arrayed in formation, with powerful movements, shifting patterns, and thunderous sound. Often performed at festivals and temple fairs, it is one of the most awe-inspiring folk drum traditions of the Central Plains.',
+      ja:'開封盤鼓は河南省開封の伝統的な民間鼓楽舞踊で、挽き臼のような扁平な円形の大鼓が特徴で、歴史は宋代まで遡ります。数十面の盤鼓が陣形を組み一斉に打ち鳴らされ、鼓手の力強い動作と変幻自在の陣形、雷のような轟音が圧倒的。祭りや廟会で頻繁に披露される中原で最も迫力ある民間鼓楽の一つです。',
+      ko:'카이펑 판구는 허난성 카이펑의 전통 민간 고악 무용으로, 맷돌 모양의 편평한 원형 북이 특징이며 역사는 송대까지 거슬러 올라갑니다. 공연 시 수십 면의 판구가 진형을 이루어 일제히 울려 퍼지며, 북치는 이의 힘찬 동작과 다양한 진형 변화, 천둥 같은 북소리가 장관입니다. 축제와 묘회에서 자주 공연되는 중원 지역 가장 압도적인 민간 고악 중 하나입니다.',
+    },
+    funFact:{
+      zh:'开封盘鼓的鼓手都是"人肉低音炮"——一面盘鼓重达十几斤，挂在身上边敲边跳，一场表演下来消耗的体力堪比跑五公里！当地人说："打盘鼓的人不用去健身房，打一场鼓等于做了全套HIIT训练。"而且鼓声据说能传到三公里外——古代没电话，盘鼓就是最好的"群发通知系统"。🥁',
+      en:'Kaifeng pan drummers are "human subwoofers" — each drum weighs over 10 pounds, hung on the body while drumming and dancing. One performance burns energy equivalent to running 5K! Locals say: "Pan drummers don\'t need gyms — one session is a full HIIT workout." The drumming can be heard 3 kilometers away — without phones, it was the best "mass notification system" in ancient times! 🥁',
+    },
+    related:[15,14,1,2],
+  },
+  {
+    id:22,
+    category:'literature',
+    title:{zh:'少林寺传说',en:'Shaolin Temple Legends',ja:'少林寺伝説',ko:'소림사 전설'},
+    titleZh:'少林寺传说 · Shaolin Temple Legends',
+    keywords:{zh:['少林寺','传说','十三棍僧救唐王','达摩面壁','民间文学'],en:['Shaolin Temple','legends','13 staff monks saved the Tang King','Bodhidharma wall-gazing','folk literature'],ja:['少林寺','伝説','十三棍僧唐王を救う','達磨面壁','民間文学'],ko:['소림사','전설','13곤승','달마면벽','민간문학']},
+    source:'国家级非物质文化遗产名录 (第三批, 2011)',
+    desc:{
+      zh:'少林寺传说是在河南登封少林寺周边流传的民间故事群，包含"十三棍僧救唐王""达摩面壁九年""慧可断臂求法"等经典篇章。这些传说是少林文化的重要组成部分，融历史与传奇于一体，反映了民众对少林精神的理解与想象。它们通过口耳相传，已流传千余年，是中国武侠文化的源头之一。',
+      en:'Shaolin Temple Legends are a collection of folk tales from around Shaolin Temple in Dengfeng, Henan, including classics like "Thirteen Staff Monks Saved the Tang King," "Bodhidharma\'s Nine-Year Wall-Gazing," and "Huike Cuts Off His Arm to Seek the Dharma." Blending history and legend, these stories are integral to Shaolin culture and are among the sources of Chinese martial arts mythology, passed down orally for over a millennium.',
+      ja:'少林寺伝説は河南省登封の少林寺周辺で語り継がれる民間説話群で、「十三棍僧唐王を救う」「達磨面壁九年」「慧可断臂求法」などの古典的物語を含みます。これらの伝説は少林文化の重要な構成要素であり、歴史と伝奇が融合し、少林精神への民衆の理解と想像を反映しています。千年以上にわたり口承で伝えられてきました。',
+      ko:'소림사 전설은 허난성 덩펑 소림사 주변에서 전해지는 민간 이야기 모음으로, "13곤승 당왕을 구하다" "달마 9년 면벽" "혜가 단비구법" 등의 고전적 이야기를 포함합니다. 이 전설들은 소림 문화의 중요한 구성 요소로, 역사와 전설이 융합되어 소림 정신에 대한 민중의 이해와 상상을 반영합니다. 천 년 이상 구전되어 온 중국 무협 문화의 원류 중 하나입니다.',
+    },
+    funFact:{
+      zh:'"十三棍僧救唐王"堪称史上最成功的"军事公关案例"——十三个少林武僧救了一个人，结果换来了一座皇家认证的武学帝国！这ROI（投资回报率）高得离谱。而且传说达摩面壁九年，石壁上竟然留下了他的身影——这可能是人类最早的"投影技术"。有的传说甚至说少林武僧能用筷子夹住飞来的箭——建议不要在家尝试。🏯',
+      en:'"Thirteen Staff Monks Saved the Tang King" is history\'s most successful "military PR campaign" — 13 monks saved one person, and in return got a royally-endorsed martial arts empire! Talk about ROI! And the legend of Bodhidharma\'s shadow being etched into a cave wall after 9 years of meditation — possibly humanity\'s earliest "projection technology." Some tales claim monks could catch flying arrows with chopsticks — do NOT try this at home! 🏯',
+    },
+    related:[1,3,15,16],
+  },
+];
+
+/* ===== CATEGORIES ===== */
+const categories = {
+  all: {zh:'全部',en:'All',ja:'すべて',ko:'전체',icon:'📚'},
+  martial: {zh:'武术体育',en:'Martial Arts',ja:'武術',ko:'무술',icon:'🥋'},
+  performing: {zh:'表演艺术',en:'Performing Arts',ja:'舞台芸術',ko:'공연예술',icon:'🎭'},
+  craft: {zh:'传统手工艺',en:'Traditional Crafts',ja:'伝統工芸',ko:'전통공예',icon:'🎨'},
+  festival: {zh:'节庆民俗',en:'Festivals & Folklore',ja:'祭り·民俗',ko:'축제·민속',icon:'🎊'},
+  food: {zh:'饮食技艺',en:'Culinary Arts',ja:'食文化',ko:'음식문화',icon:'🍜'},
+  literature: {zh:'民间文学',en:'Folk Literature',ja:'民間文学',ko:'민간문학',icon:'📖'},
+  belief: {zh:'信仰礼俗',en:'Beliefs & Rituals',ja:'信仰·儀礼',ko:'신앙·의례',icon:'🛕'},
+};
+</script>
+<script>
+/* ===== APP STATE ===== */
+let currentLang = 'zh';
+let currentTheme = 'light';
+let currentFilter = 'all';
+let searchQuery = '';
+
+/* ===== DOM REFS ===== */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+/* ===== INIT ===== */
+function init() {
+  renderFilterChips();
+  renderCards();
+  bindEvents();
+  updateStats();
+  // Apply default language labels to static HTML
+  $$('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (el.tagName === 'INPUT') {
+      el.placeholder = t(key);
+    } else {
+      el.textContent = t(key);
+    }
+  });
+  const si = $('#searchInput');
+  if (si) si.placeholder = t('searchPlaceholder');
+}
+document.addEventListener('DOMContentLoaded', init);
+
+/* ===== RENDER FILTER CHIPS ===== */
+function renderFilterChips() {
+  const container = $('#filterChips');
+  container.innerHTML = '';
+  Object.entries(categories).forEach(([key, cat]) => {
+    const count = key === 'all' ? knowledgeData.length : knowledgeData.filter(d => d.category === key).length;
+    const btn = document.createElement('button');
+    btn.className = 'filter-chip' + (key === currentFilter ? ' active' : '');
+    btn.dataset.cat = key;
+    btn.innerHTML = `${cat.icon} ${cat[currentLang]} <span class="count">${count}</span>`;
+    btn.addEventListener('click', () => {
+      $$('.filter-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = key;
+      renderCards();
+      updateStats();
+    });
+    container.appendChild(btn);
+  });
+}
+
+/* ===== RENDER CARDS ===== */
+function renderCards() {
+  const grid = $('#cardGrid');
+  const empty = $('#emptyState');
+  let data = knowledgeData;
+
+  if (currentFilter !== 'all') {
+    data = data.filter(d => d.category === currentFilter);
+  }
+  if (searchQuery.trim()) {
+    const q = searchQuery.trim().toLowerCase();
+    data = data.filter(d => {
+      const haystack = [
+        d.title[currentLang] || '',
+        d.titleZh || '',
+        (d.keywords[currentLang] || []).join(' '),
+        (d.desc[currentLang] || ''),
+        d.category,
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  if (data.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('visible');
+    return;
+  }
+  empty.classList.remove('visible');
+
+  grid.innerHTML = data.map(d => {
+    const cat = categories[d.category];
+    const title = d.title[currentLang] || d.title.zh;
+    const kws = (d.keywords[currentLang] || d.keywords.zh).slice(0, 4);
+    const summary = (d.desc[currentLang] || d.desc.zh).slice(0, 120) + '...';
+    return `
+    <article class="card" data-id="${d.id}" onclick="openModal(${d.id})">
+      <div class="card-header">
+        <span class="card-category">${cat.icon} ${cat[currentLang]}</span>
+      </div>
+      <h3 class="card-title">${title}</h3>
+      <p class="card-title-zh">${d.titleZh}</p>
+      <div class="card-keywords">${kws.map(k => `<span class="card-tag">#${k}</span>`).join('')}</div>
+      <p class="card-summary">${summary}</p>
+      <div class="card-footer">
+        <span class="card-source">📚 ${d.source.slice(0, 30)}...</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ===== MODAL ===== */
+function openModal(id) {
+  const d = knowledgeData.find(x => x.id === id);
+  if (!d) return;
+  const cat = categories[d.category];
+  const title = d.title[currentLang] || d.title.zh;
+  const kws = d.keywords[currentLang] || d.keywords.zh;
+  const desc = d.desc[currentLang] || d.desc.zh;
+  const fun = d.funFact[currentLang] || d.funFact.zh;
+  const related = d.related || [];
+
+  const relatedHTML = related.length ? `
+    <div class="ai-related">
+      <div class="ai-related-title" data-i18n="relatedHint">🔗 ${t('relatedHint')}</div>
+      <div class="ai-related-list">
+        ${related.map(rid => {
+          const rd = knowledgeData.find(x => x.id === rid);
+          if (!rd) return '';
+          const rt = rd.title[currentLang] || rd.title.zh;
+          return `<span class="ai-related-chip" onclick="event.stopPropagation();openModal(${rid})">${rt}</span>`;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  $('#modalBody').innerHTML = `
+    <span class="modal-category">${cat.icon} ${cat[currentLang]}</span>
+    <h2 class="modal-title">${title}</h2>
+    <p style="color:var(--text-secondary);font-size:15px;margin-bottom:12px">${d.titleZh}</p>
+    <div class="modal-section">
+      <h4><span class="sec-icon">📝</span> ${t('keywords')}</h4>
+      <div class="modal-tags">${kws.map(k => `<span class="modal-tag">#${k}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h4><span class="sec-icon">📖</span> 简要说明</h4>
+      <p class="modal-desc">${desc}</p>
+    </div>
+    <div class="modal-section">
+      <h4><span class="sec-icon">📚</span> ${t('source')}</h4>
+      <div class="modal-source">${d.source}</div>
+    </div>
+    <div class="ai-section">
+      <h4>🤖 ${t('aiGenerated')}</h4>
+      <p class="ai-summary">${generateAISummary(d)}</p>
+      ${relatedHTML}
+      <div class="ai-fun-fact">
+        <span class="fun-icon">😄</span>
+        <strong>${t('funFact')}：</strong>${fun}
+      </div>
+    </div>
+  `;
+  $('#modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  $('#modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function generateAISummary(d) {
+  const desc = d.desc[currentLang] || d.desc.zh;
+  const cat = categories[d.category];
+  const sentences = desc.replace(/\s+/g, ' ').split(/[。.！!？?]/).filter(Boolean);
+  const short = sentences.slice(0, 2).join('。') + '。';
+  const labels = {
+    zh: `✨ AI摘要 [${cat.zh}]：${short}`,
+    en: `✨ AI Summary [${cat.en}]: ${short.slice(0, 200)}...`,
+    ja: `✨ AI要約 [${cat.ja}]：${short.slice(0, 200)}...`,
+    ko: `✨ AI 요약 [${cat.ko}]: ${short.slice(0, 200)}...`,
+  };
+  return labels[currentLang] || labels.zh;
+}
+
+/* ===== AI FEATURES ===== */
+function btnAiSummary() {
+  const d = randomEntry();
+  openModal(d.id);
+  setTimeout(() => toast('✅ ' + {zh:'AI 摘要已生成',en:'AI summary generated',ja:'AI要約を生成しました',ko:'AI 요약 생성 완료'}[currentLang]), 500);
+}
+
+function btnAiTags() {
+  const d = randomEntry();
+  const tags = d.keywords[currentLang] || d.keywords.zh;
+  const msgs = {
+    zh: `🏷️ 智能标签分析完成！「${d.title.zh}」的核心标签：${tags.slice(0,5).join('、')}`,
+    en: `🏷️ Tag analysis complete! "${d.title.en}" core tags: ${tags.slice(0,5).join(', ')}`,
+    ja: `🏷️ タグ分析完了！「${d.title.ja}」のコアタグ：${tags.slice(0,5).join('、')}`,
+    ko: `🏷️ 태그 분석 완료! "${d.title.ko}" 핵심 태그: ${tags.slice(0,5).join(', ')}`,
+  };
+  toast(msgs[currentLang]);
+}
+
+function btnRandomQA() {
+  const d = randomEntry();
+  const fun = d.funFact[currentLang] || d.funFact.zh;
+  const title = d.title[currentLang] || d.title.zh;
+  const qs = {
+    zh: `😄 关于「${title}」的趣味问答`,
+    en: `😄 Fun Q&A about "${title}"`,
+    ja: `😄 「${title}」についてのおもしろQ&A`,
+    ko: `😄 "${title}"에 대한 재미있는 Q&A`,
+  };
+  toast(qs[currentLang]);
+  setTimeout(() => toast(fun.slice(0, 150) + '...'), 1500);
+  setTimeout(() => openModal(d.id), 3000);
+}
+
+function btnRelated() {
+  const d = randomEntry();
+  const related = d.related || [];
+  const title = d.title[currentLang] || d.title.zh;
+  const msgs = {
+    zh: `🧠「${title}」关联到 ${related.length} 条知识 → 已展开知识图谱`,
+    en: `🧠 "${title}" linked to ${related.length} entries → knowledge graph expanded`,
+    ja: `🧠「${title}」は${related.length}件の知識に関連 → ナレッジグラフ展開`,
+    ko: `🧠 "${title}" ${related.length}개 항목과 연결 → 지식 그래프 확장`,
+  };
+  toast(msgs[currentLang]);
+  setTimeout(() => openModal(d.id), 1500);
+}
+
+function randomEntry() {
+  return knowledgeData[Math.floor(Math.random() * knowledgeData.length)];
+}
+
+/* ===== KNOWLEDGE GRAPH ===== */
+let graphSimulation = null;
+function openGraph() {
+  $('#graphOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => drawGraph(), 200);
+}
+
+function closeGraph() {
+  $('#graphOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (graphSimulation) { graphSimulation.stop(); graphSimulation = null; }
+}
+
+function drawGraph() {
+  const wrap = $('#graphCanvas');
+  wrap.innerHTML = '';
+  const W = wrap.clientWidth || 900;
+  const H = wrap.clientHeight || 500;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * (window.devicePixelRatio || 1);
+  canvas.height = H * (window.devicePixelRatio || 1);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  wrap.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  ctx.scale(dpr, dpr);
+
+  // Build nodes and links
+  const nodes = knowledgeData.map(d => ({
+    id: d.id,
+    title: (d.title[currentLang] || d.title.zh).slice(0, 8),
+    category: d.category,
+    x: Math.random() * W * 0.8 + W * 0.1,
+    y: Math.random() * H * 0.8 + H * 0.1,
+    vx: 0, vy: 0,
+    radius: 22 + (d.related ? d.related.length * 2 : 0),
+  }));
+  const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const linkSet = new Set();
+  const links = [];
+  knowledgeData.forEach(d => {
+    (d.related || []).forEach(rid => {
+      const key = Math.min(d.id, rid) + '-' + Math.max(d.id, rid);
+      if (!linkSet.has(key) && nodeMap[rid]) {
+        linkSet.add(key);
+        links.push({ source: nodeMap[d.id], target: nodeMap[rid] });
+      }
+    });
+  });
+
+  const catColors = {
+    martial: '#c75b2a', performing: '#b8860b', craft: '#8b4513',
+    festival: '#d4880f', food: '#6b8e23', literature: '#7b3f8c', belief: '#b22222',
+  };
+
+  function forceStep() {
+    // Repulsion
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const force = 800 / (dist * dist);
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+    // Attraction for links
+    links.forEach(l => {
+      const dx = l.target.x - l.source.x;
+      const dy = l.target.y - l.source.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const force = (dist - 100) * 0.005;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+      l.source.vx += fx; l.source.vy += fy;
+      l.target.vx -= fx; l.target.vy -= fy;
+    });
+    // Center gravity
+    nodes.forEach(n => {
+      n.vx += (W / 2 - n.x) * 0.001;
+      n.vy += (H / 2 - n.y) * 0.001;
+    });
+    // Apply velocity with damping
+    nodes.forEach(n => {
+      n.vx *= 0.85; n.vy *= 0.85;
+      n.x += n.vx;
+      n.y += n.vy;
+      n.x = Math.max(n.radius, Math.min(W - n.radius, n.x));
+      n.y = Math.max(n.radius, Math.min(H - n.radius, n.y));
+    });
+  }
+
+  let dragNode = null;
+  let hoverNode = null;
+
+  canvas.addEventListener('mousedown', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    for (const n of nodes) {
+      const dx = n.x - mx, dy = n.y - my;
+      if (Math.sqrt(dx * dx + dy * dy) < n.radius) { dragNode = n; break; }
+    }
+  });
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    if (dragNode) { dragNode.x = mx; dragNode.y = my; dragNode.vx = 0; dragNode.vy = 0; return; }
+    hoverNode = null;
+    for (const n of nodes) {
+      const dx = n.x - mx, dy = n.y - my;
+      if (Math.sqrt(dx * dx + dy * dy) < n.radius) { hoverNode = n; break; }
+    }
+    canvas.style.cursor = hoverNode ? 'pointer' : 'default';
+  });
+  canvas.addEventListener('mouseup', () => { dragNode = null; });
+  canvas.addEventListener('click', e => {
+    if (hoverNode) { closeGraph(); openModal(hoverNode.id); }
+  });
+
+  function render() {
+    for (let i = 0; i < 3; i++) forceStep();
+    ctx.clearRect(0, 0, W, H);
+
+    // Links
+    links.forEach(l => {
+      ctx.beginPath();
+      ctx.moveTo(l.source.x, l.source.y);
+      ctx.lineTo(l.target.x, l.target.y);
+      ctx.strokeStyle = 'rgba(180,134,11,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // Nodes
+    nodes.forEach(n => {
+      const color = catColors[n.category] || '#8b4513';
+      const isHover = n === hoverNode;
+
+      // Glow
+      if (isHover) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius + 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(199,91,42,0.12)';
+        ctx.fill();
+      }
+
+      // Circle
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Label
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 10px Inter, "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.title, n.x, n.y);
+
+      if (isHover) {
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        const tw = ctx.measureText(n.title).width;
+        ctx.fillRect(n.x - tw/2 - 6, n.y + n.radius + 4, tw + 12, 20);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(n.title, n.x, n.y + n.radius + 14);
+      }
+    });
+
+    requestAnimationFrame(render);
+  }
+  render();
+}
+
+/* ===== I18N ===== */
+function t(key) {
+  return (i18n[currentLang] && i18n[currentLang][key]) || (i18n.zh[key]) || key;
+}
+
+function switchLang(lang) {
+  currentLang = lang;
+  $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  // Update i18n elements
+  $$('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (el.tagName === 'INPUT') {
+      el.placeholder = t(key);
+    } else {
+      el.textContent = t(key);
+    }
+  });
+  // Update placeholder attribute
+  const searchInput = $('#searchInput');
+  if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+  renderFilterChips();
+  renderCards();
+  updateStats();
+  toast({
+    zh: '🌐 已切换为中文',
+    en: '🌐 Switched to English',
+    ja: '🌐 日本語に切り替えました',
+    ko: '🌐 한국어로 전환했습니다',
+  }[lang]);
+}
+
+function switchTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  $('#btnTheme').textContent = currentTheme === 'dark' ? '☀️' : '🌓';
+  toast(currentTheme === 'dark' ? '🌙 暗夜模式' : '☀️ 明亮模式');
+}
+
+function updateStats() {
+  const filtered = currentFilter === 'all' ? knowledgeData : knowledgeData.filter(d => d.category === currentFilter);
+  $('#statEntries').textContent = filtered.length;
+}
+
+/* ===== TOAST ===== */
+function toast(msg) {
+  const container = $('#toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.4s'; }, 2500);
+  setTimeout(() => el.remove(), 2900);
+}
+
+/* ===== EVENT BINDINGS ===== */
+function bindEvents() {
+  // Search
+  $('#searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    $('#searchClear').classList.toggle('visible', searchQuery.length > 0);
+    renderCards();
+    updateStats();
+  });
+  $('#searchClear').addEventListener('click', () => {
+    $('#searchInput').value = '';
+    searchQuery = '';
+    $('#searchClear').classList.remove('visible');
+    renderCards();
+    updateStats();
+    $('#searchInput').focus();
+  });
+
+  // Language
+  $$('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+  });
+
+  // Theme
+  $('#btnTheme').addEventListener('click', switchTheme);
+
+  // Graph
+  $('#btnGraph').addEventListener('click', openGraph);
+  $('#graphClose').addEventListener('click', closeGraph);
+  $('#graphOverlay').addEventListener('click', e => { if (e.target === $('#graphOverlay')) closeGraph(); });
+
+  // Modal
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modalOverlay').addEventListener('click', e => { if (e.target === $('#modalOverlay')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeGraph(); } });
+
+  // AI buttons
+  $('#btnAiSummary').addEventListener('click', btnAiSummary);
+  $('#btnAiTags').addEventListener('click', btnAiTags);
+  $('#btnRandomQA').addEventListener('click', btnRandomQA);
+  $('#btnRelated').addEventListener('click', btnRelated);
+
+  // Back to top
+  const backBtn = $('#backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.classList.toggle('visible', window.scrollY > 500);
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Keyboard shortcut
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      $('#searchInput').focus();
+    }
+  });
+}
+
+</script>
+</body>
+</html>
